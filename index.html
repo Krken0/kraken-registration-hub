@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <meta name="theme-color" content="#090e1a" />
-  <title>Kraken AI — Official Registration Hub</title>
+  <title>Kraken AI — Official Registration</title>
   <style>
     :root {
       --bg: #080d18;
@@ -54,7 +54,6 @@
 
     .wrap { max-width: 520px; margin: 0 auto; }
 
-    /* Top bar */
     .topbar {
       display: flex;
       align-items: center;
@@ -71,7 +70,6 @@
       font-size: 14px;
       letter-spacing: 0.5px;
       color: #dbe6ff;
-      cursor: pointer;
     }
 
     .brand-dot {
@@ -94,13 +92,10 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: border-color 0.15s ease, transform 0.1s ease;
     }
 
-    .switch-btn:active { transform: scale(0.97); }
     .switch-btn:hover { border-color: var(--accent); }
 
-    /* Hero */
     .badge {
       display: inline-flex;
       align-items: center;
@@ -132,12 +127,8 @@
       margin-bottom: 20px;
     }
 
-    /* GEO Selector Grid */
-    .geo-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
+    /* Admin Preview Grid (only rendered when ?preview=all) */
+    .geo-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
 
     .geo-card {
       display: flex;
@@ -155,38 +146,11 @@
       transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
     }
 
-    .geo-card:hover {
-      background: var(--card-hover);
-      border-color: rgba(255, 255, 255, 0.28);
-    }
-
-    .geo-card:active { transform: scale(0.985); }
-
-    .geo-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .geo-flag {
-      font-size: 26px;
-      line-height: 1;
-      width: 36px;
-      text-align: center;
-      flex-shrink: 0;
-    }
-
-    .geo-name {
-      font-size: 15.5px;
-      font-weight: 800;
-      margin-bottom: 2px;
-    }
-
-    .geo-meta {
-      font-size: 12.5px;
-      color: var(--muted);
-    }
+    .geo-card:hover { background: var(--card-hover); border-color: rgba(255, 255, 255, 0.28); }
+    .geo-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .geo-flag { font-size: 26px; line-height: 1; width: 36px; text-align: center; flex-shrink: 0; }
+    .geo-name { font-size: 15.5px; font-weight: 800; margin-bottom: 2px; }
+    .geo-meta { font-size: 12.5px; color: var(--muted); }
 
     .offer-pill {
       font-size: 11px;
@@ -216,12 +180,7 @@
       margin-bottom: 16px;
     }
 
-    .promo-label {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 3px;
-    }
-
+    .promo-label { font-size: 12px; color: var(--muted); margin-bottom: 3px; }
     .promo-code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 22px;
@@ -240,13 +199,10 @@
       font-size: 13px;
       cursor: pointer;
       white-space: nowrap;
-      transition: transform 0.1s ease, opacity 0.15s ease;
     }
 
     body[data-theme="1win"] .copy-btn,
     body[data-theme="1xbet"] .copy-btn { color: #ffffff; }
-
-    .copy-btn:active { transform: scale(0.96); }
 
     .card {
       background: var(--card);
@@ -256,13 +212,7 @@
       margin-bottom: 16px;
     }
 
-    .step {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 15px;
-      align-items: flex-start;
-    }
-
+    .step { display: flex; gap: 12px; margin-bottom: 15px; align-items: flex-start; }
     .step:last-child { margin-bottom: 0; }
 
     .num {
@@ -280,19 +230,8 @@
     }
 
     body[data-theme="betandyou"] .num { color: #111622; }
-
-    .step b {
-      display: block;
-      margin-bottom: 4px;
-      font-size: 15px;
-      line-height: 1.35;
-    }
-
-    .step p {
-      color: var(--muted);
-      font-size: 13.8px;
-      line-height: 1.48;
-    }
+    .step b { display: block; margin-bottom: 4px; font-size: 15px; line-height: 1.35; }
+    .step p { color: var(--muted); font-size: 13.8px; line-height: 1.48; }
 
     .id-chip {
       display: inline-block;
@@ -319,10 +258,9 @@
       padding: 15px 18px;
       border-radius: 14px;
       margin-bottom: 11px;
-      transition: transform 0.12s ease, opacity 0.15s ease;
+      border: 0;
+      cursor: pointer;
     }
-
-    .cta:active { transform: scale(0.98); }
 
     .cta-primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
@@ -351,6 +289,28 @@
 
     .payments strong { color: #dce7ff; }
 
+    /* Loading & Restricted Region Views */
+    .center-box {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid rgba(255, 255, 255, 0.14);
+      border-top-color: var(--accent-2);
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .restrict-icon { font-size: 38px; margin-bottom: 12px; }
     .hidden { display: none !important; }
 
     .footer {
@@ -364,25 +324,43 @@
 <body data-theme="1win">
   <div class="wrap">
     <div class="topbar">
-      <div class="brand" onclick="showHome()">
+      <div class="brand">
         <span class="brand-dot"></span>
-        <span>KRAKEN AI · OFFICIAL HUB</span>
+        <span>KRAKEN AI · OFFICIAL</span>
       </div>
-      <button id="switchGeoBtn" class="switch-btn hidden" onclick="showHome()">🌐 Change GEO</button>
+      <button id="previewBackBtn" class="switch-btn hidden" onclick="showPreviewHome()">← All GEOs (Preview)</button>
     </div>
 
-    <!-- HOME / GEO SELECTOR -->
-    <section id="homeView">
-      <span class="badge">STEP 1 · SELECT YOUR COUNTRY</span>
-      <h1>Choose Your Country to Start Registration</h1>
-      <p class="sub">Select your region below to get the official registration link, verified promo code, and instant AI bot activation.</p>
+    <!-- LOADING (only on bare root while GeoIP checks IP) -->
+    <section id="loadingView" class="center-box hidden">
+      <div class="spinner"></div>
+      <div style="font-weight:700;margin-bottom:6px;">Verifying your region...</div>
+      <div style="font-size:13px;color:var(--muted);">Loading your official partner registration page</div>
+    </section>
+
+    <!-- RESTRICTED REGION (non-supported IP on bare root) -->
+    <section id="restrictedView" class="center-box hidden">
+      <div class="restrict-icon">🌍</div>
+      <h1 style="font-size:21px;margin-bottom:10px;">Region Not Supported</h1>
+      <p class="sub" style="margin-bottom:18px;">
+        Registration links are region-locked to prevent account mismatches.
+        If you are using a VPN, please disable it and refresh, or open the official link directly from your Telegram channel.
+      </p>
+      <button class="cta cta-secondary" onclick="window.location.reload()">🔄 Retry Verification</button>
+    </section>
+
+    <!-- ADMIN PREVIEW ONLY (?preview=all) -->
+    <section id="previewView" class="hidden">
+      <span class="badge">🔒 ADMIN PREVIEW MODE</span>
+      <h1>All 7 Locked GEO Pages</h1>
+      <p class="sub">This selector is hidden from regular leads. Use direct <code>?geo=...</code> links in each Telegram channel.</p>
       <div id="geoGrid" class="geo-grid"></div>
     </section>
 
-    <!-- GUIDE VIEW -->
+    <!-- LOCKED GUIDE VIEW -->
     <section id="guideView" class="hidden"></section>
 
-    <div class="footer">Official Partner Registration Portal · 100% Free Bot Activation</div>
+    <div class="footer">Official Partner Registration Portal · Region-Locked Access</div>
   </div>
 
   <script>
@@ -396,7 +374,6 @@
         theme: "1win",
         pillClass: "pill-1win",
         rtl: false,
-        switchLabel: "🌐 Trocar País",
         badge: "KRAKEN AI · 1WIN BRASIL",
         title: "Cadastro Oficial 1win em 2 Minutos",
         sub: "Siga os 3 passos abaixo para criar sua conta oficial sincronizada com o Kraken AI e liberar saques instantâneos via PIX.",
@@ -435,7 +412,6 @@
         theme: "1xbet",
         pillClass: "pill-1xbet",
         rtl: true,
-        switchLabel: "🌐 تغيير البلد",
         badge: "VIP PREDICTOR · 1XBET SYRIA",
         title: "التسجيل الرسمي في 1xBet بدقيقة واحدة",
         sub: "سجّل بنقرة واحدة (1-Click) بدون الحاجة لرقم موبايل، احصل على رقم ID جديد يبدأ بـ <span class='id-chip'>191...</span>، وفعل البوت مجاناً.",
@@ -473,7 +449,6 @@
         theme: "1xbet",
         pillClass: "pill-1xbet",
         rtl: false,
-        switchLabel: "🌐 Change Country",
         badge: "LAKAN AI · 1XBET PHILIPPINES",
         title: "Official 1xBet PH Registration (1-Click)",
         sub: "Create your new synced 1xBet account in 30 seconds, get your new <span class='id-chip'>191...</span> Player ID, and activate AI signals for free.",
@@ -511,7 +486,6 @@
         theme: "1xbet",
         pillClass: "pill-1xbet",
         rtl: true,
-        switchLabel: "🌐 تغيير البلد",
         badge: "EGYPT OFFICIAL · 1XBET",
         title: "التسجيل الرسمي في 1xBet مصر بدقيقة واحدة",
         sub: "أنشئ حسابك الجديد بنقرة واحدة (1-Click)، واحصل على رقم ID يبدأ بـ <span class='id-chip'>191...</span> لتفعيل البوت مجاناً.",
@@ -549,7 +523,6 @@
         theme: "1xbet",
         pillClass: "pill-1xbet",
         rtl: false,
-        switchLabel: "🌐 Changer de pays",
         badge: "AFRIQUE VIP · 1XBET CONGO",
         title: "Inscription Officielle 1xBet en 1 Clic",
         sub: "Créez votre nouveau compte 1xBet synchronisé, obtenez votre ID commençant par <span class='id-chip'>191...</span> et activez le bot gratuitement.",
@@ -587,7 +560,6 @@
         theme: "betandyou",
         pillClass: "pill-betandyou",
         rtl: false,
-        switchLabel: "🌐 Changer de région",
         badge: "KRAKEN AI XOF · BETANDYOU",
         title: "Inscription Officielle BetAndYou (1 Clic)",
         sub: "Créez votre compte BetAndYou synchronisé en 30 secondes, recevez votre nouvel ID <span class='id-chip'>191...</span> et lancez Kraken AI gratuitement.",
@@ -625,7 +597,6 @@
         theme: "betandyou",
         pillClass: "pill-betandyou",
         rtl: false,
-        switchLabel: "🌐 Change Region",
         badge: "KRAKEN AI · BETANDYOU AFRICA",
         title: "Official BetAndYou Registration (1-Click)",
         sub: "Create your new synced BetAndYou account in 30 seconds, get your new <span class='id-chip'>191...</span> Player ID, and activate Kraken AI for free.",
@@ -656,8 +627,32 @@
       }
     };
 
+    const COUNTRY_TO_GEO = {
+      BR: "br",
+      SY: "sy",
+      PH: "ph",
+      EG: "eg",
+      CD: "cd",
+      // Afrique FR / XOF / XAF
+      CI: "af-fr", SN: "af-fr", CM: "af-fr", BF: "af-fr", ML: "af-fr",
+      BJ: "af-fr", TG: "af-fr", NE: "af-fr", GA: "af-fr", CG: "af-fr",
+      TD: "af-fr", GN: "af-fr", CF: "af-fr", GQ: "af-fr", GW: "af-fr",
+      // Africa EN
+      GH: "af-en", NG: "af-en", ZM: "af-en", KE: "af-en", UG: "af-en",
+      TZ: "af-en", ZA: "af-en", RW: "af-en", MW: "af-en", ZW: "af-en",
+      BW: "af-en", NA: "af-en", SL: "af-en", LR: "af-en", GM: "af-en"
+    };
+
     const ORDER = ["br", "sy", "ph", "eg", "cd", "af-fr", "af-en"];
     const params = new URLSearchParams(window.location.search);
+    const isAdminPreview = params.get("preview") === "all";
+
+    function hideAll() {
+      ["loadingView", "restrictedView", "previewView", "guideView"].forEach((id) => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById("previewBackBtn").classList.add("hidden");
+    }
 
     function buildRegUrl(g) {
       let url = g.regUrl;
@@ -670,47 +665,17 @@
       return url;
     }
 
-    function renderHome() {
-      const grid = document.getElementById("geoGrid");
-      grid.innerHTML = ORDER.map((key) => {
-        const g = GEOS[key];
-        return `
-          <button class="geo-card" onclick="openGeo('${g.code}')">
-            <div class="geo-left">
-              <span class="geo-flag">${g.flag}</span>
-              <div>
-                <div class="geo-name">${g.name}</div>
-                <div class="geo-meta">${g.subtitle}</div>
-              </div>
-            </div>
-            <span class="offer-pill ${g.pillClass}">${g.offer}</span>
-          </button>
-        `;
-      }).join("");
-    }
-
-    function showHome() {
-      document.body.setAttribute("data-theme", "1win");
-      document.documentElement.lang = "en";
-      document.getElementById("homeView").classList.remove("hidden");
-      document.getElementById("guideView").classList.add("hidden");
-      document.getElementById("switchGeoBtn").classList.add("hidden");
-      const url = new URL(window.location.href);
-      url.searchParams.delete("geo");
-      window.history.replaceState({}, "", url.toString());
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function openGeo(code, updateHistory = true) {
+    function openLockedGeo(code, allowPreviewBack = false) {
       const g = GEOS[code];
-      if (!g) return showHome();
+      if (!g) return showRestricted();
 
+      hideAll();
       document.body.setAttribute("data-theme", g.theme);
       document.documentElement.lang = g.rtl ? "ar" : (code === "br" ? "pt-BR" : (code === "cd" || code === "af-fr" ? "fr" : "en"));
 
-      const switchBtn = document.getElementById("switchGeoBtn");
-      switchBtn.textContent = g.switchLabel;
-      switchBtn.classList.remove("hidden");
+      if (allowPreviewBack) {
+        document.getElementById("previewBackBtn").classList.remove("hidden");
+      }
 
       const guide = document.getElementById("guideView");
       guide.className = g.rtl ? "rtl" : "";
@@ -746,16 +711,37 @@
           <strong>${g.payTitle}</strong> ${g.payText}
         </div>
       `;
-
-      document.getElementById("homeView").classList.add("hidden");
       guide.classList.remove("hidden");
-
-      if (updateHistory) {
-        const url = new URL(window.location.href);
-        url.searchParams.set("geo", code);
-        window.history.replaceState({}, "", url.toString());
-      }
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showRestricted() {
+      hideAll();
+      document.body.setAttribute("data-theme", "1win");
+      document.getElementById("restrictedView").classList.remove("hidden");
+    }
+
+    function showPreviewHome() {
+      hideAll();
+      document.body.setAttribute("data-theme", "1win");
+      document.documentElement.lang = "en";
+      const grid = document.getElementById("geoGrid");
+      grid.innerHTML = ORDER.map((key) => {
+        const g = GEOS[key];
+        return `
+          <button class="geo-card" onclick="openLockedGeo('${g.code}', true)">
+            <div class="geo-left">
+              <span class="geo-flag">${g.flag}</span>
+              <div>
+                <div class="geo-name">${g.name}</div>
+                <div class="geo-meta">${g.subtitle} · <code>?geo=${g.code}</code></div>
+              </div>
+            </div>
+            <span class="offer-pill ${g.pillClass}">${g.offer}</span>
+          </button>
+        `;
+      }).join("");
+      document.getElementById("previewView").classList.remove("hidden");
     }
 
     function copyPromo(btn, code, copiedText, defaultText) {
@@ -782,10 +768,52 @@
       cb();
     }
 
-    renderHome();
-    const initialGeo = (params.get("geo") || "").toLowerCase().trim();
-    if (initialGeo && GEOS[initialGeo]) {
-      openGeo(initialGeo, false);
+    async function fetchWithTimeout(url, ms = 3500) {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), ms);
+      try {
+        const res = await fetch(url, { signal: ctrl.signal });
+        if (!res.ok) return null;
+        return await res.json();
+      } catch (e) {
+        return null;
+      } finally {
+        clearTimeout(t);
+      }
+    }
+
+    async function detectGeoByIP() {
+      hideAll();
+      document.getElementById("loadingView").classList.remove("hidden");
+
+      let cc = null;
+      const r1 = await fetchWithTimeout("https://api.country.is/");
+      if (r1 && r1.country) cc = String(r1.country).toUpperCase();
+
+      if (!cc) {
+        const r2 = await fetchWithTimeout("https://ipwho.is/");
+        if (r2 && r2.country_code) cc = String(r2.country_code).toUpperCase();
+      }
+
+      const matched = cc ? COUNTRY_TO_GEO[cc] : null;
+      if (matched && GEOS[matched]) {
+        openLockedGeo(matched, false);
+      } else {
+        showRestricted();
+      }
+    }
+
+    // Boot router:
+    // 1. Direct locked GEO link (?geo=sy|br|ph|eg|cd|af-fr|af-en) -> immediate strict lock (no switcher).
+    // 2. Admin preview (?preview=all) -> full 7-GEO preview selector.
+    // 3. Bare root (/) -> automatic GeoIP lock or "Region Not Supported" block.
+    const requestedGeo = (params.get("geo") || "").toLowerCase().trim();
+    if (requestedGeo && GEOS[requestedGeo]) {
+      openLockedGeo(requestedGeo, false);
+    } else if (isAdminPreview) {
+      showPreviewHome();
+    } else {
+      detectGeoByIP();
     }
   </script>
 </body>

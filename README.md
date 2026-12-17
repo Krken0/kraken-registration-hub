@@ -1,6 +1,11 @@
-# Kraken AI — Universal Multi-GEO Registration Hub
+# Kraken AI — Strict Geo-Locked Registration Hub
 
-Standalone mobile-first registration portal for **GitHub Pages** supporting all 7 GEOs and 3 affiliate offers with direct `?geo=...` deep links and 1-tap promo code copy.
+Standalone mobile-first registration portal for **GitHub Pages** with **Strict Geo-Locking**: leads can never navigate to another country's offer, promo code, or bot.
+
+## Routing Behavior
+- **Direct Channel Links (`?geo=br|sy|ph|eg|cd|af-fr|af-en`):** Strictly locks the page to the specified GEO (`0ms` load, no country switcher, works even behind VPN).
+- **Bare Root (`/`):** Automatically detects visitor country via GeoIP (`api.country.is` + `ipwho.is` fallback) and locks to their GEO. Non-supported countries see a clean `Region Not Supported` screen.
+- **Admin Preview (`?preview=all`):** Internal preview mode to inspect all 7 locked GEO pages from any IP.
 
 ## Supported GEOs & Direct Links
 
@@ -13,8 +18,3 @@ Standalone mobile-first registration portal for **GitHub Pages** supporting all 
 | RD Congo | 1XBET | `KNB777` | `?geo=cd` | `@Caleb_Hack_bot` |
 | Afrique (FR/XOF) | BetAndYou | `XXOR` | `?geo=af-fr` | `@Jeffrey_Kraken_AI_bot` |
 | Africa (EN) | BetAndYou | `XXOR` | `?geo=af-en` | `@Jeffrey_Kraken_bot` |
-
-## Notes
-- 1xBet & BetAndYou guides enforce the new **`191...`** Player ID prefix.
-- 1WIN Brasil link supports optional `&sub1=...` / `&clickid=...` passthrough.
-- Zero external JS/CSS dependencies for instant loading on mobile networks.
