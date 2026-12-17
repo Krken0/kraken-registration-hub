@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#090e1a" />
+  <title>Kraken AI — Official Registration Hub</title>
+  <style>
+    :root {
+      --bg: #080d18;
+      --bg-glow: #162344;
+      --card: rgba(18, 26, 44, 0.92);
+      --card-hover: rgba(25, 36, 61, 0.98);
+      --border: rgba(148, 169, 214, 0.16);
+      --accent: #7c5cff;
+      --accent-2: #00d084;
+      --accent-soft: rgba(124, 92, 255, 0.16);
+      --text: #f4f7ff;
+      --muted: #98a8c9;
+      --radius: 18px;
+    }
+
+    body[data-theme="1win"] {
+      --bg-glow: #1d1b49;
+      --accent: #7c5cff;
+      --accent-2: #00d98b;
+      --accent-soft: rgba(124, 92, 255, 0.18);
+    }
+
+    body[data-theme="1xbet"] {
+      --bg-glow: #0f2c52;
+      --accent: #1a8cff;
+      --accent-2: #00e096;
+      --accent-soft: rgba(26, 140, 255, 0.18);
+    }
+
+    body[data-theme="betandyou"] {
+      --bg-glow: #1b2f28;
+      --accent: #f5b301;
+      --accent-2: #00d98b;
+      --accent-soft: rgba(245, 179, 1, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 50% -10%, var(--bg-glow), var(--bg) 58%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 16px 44px;
+      transition: background 0.25s ease;
+    }
+
+    .wrap { max-width: 520px; margin: 0 auto; }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      color: #dbe6ff;
+      cursor: pointer;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 12px var(--accent-2);
+    }
+
+    .switch-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .switch-btn:active { transform: scale(0.97); }
+    .switch-btn:hover { border-color: var(--accent); }
+
+    /* Hero */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: #eef3ff;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: 25px;
+      line-height: 1.25;
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: -0.2px;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.52;
+      margin-bottom: 20px;
+    }
+
+    /* GEO Selector Grid */
+    .geo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .geo-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      color: var(--text);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .geo-card:hover {
+      background: var(--card-hover);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .geo-card:active { transform: scale(0.985); }
+
+    .geo-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .geo-flag {
+      font-size: 26px;
+      line-height: 1;
+      width: 36px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .geo-name {
+      font-size: 15.5px;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .geo-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .offer-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      flex-shrink: 0;
+    }
+
+    .pill-1win { background: rgba(124, 92, 255, 0.2); color: #cbbdff; border: 1px solid rgba(124, 92, 255, 0.45); }
+    .pill-1xbet { background: rgba(26, 140, 255, 0.2); color: #9fd0ff; border: 1px solid rgba(26, 140, 255, 0.45); }
+    .pill-betandyou { background: rgba(245, 179, 1, 0.18); color: #ffe08a; border: 1px solid rgba(245, 179, 1, 0.45); }
+
+    /* Guide View */
+    .rtl { direction: rtl; text-align: right; }
+
+    .promo-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(8, 14, 28, 0.9);
+      border: 1.5px dashed var(--accent);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .promo-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .promo-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 1.8px;
+      color: var(--accent-2);
+    }
+
+    .copy-btn {
+      background: var(--accent);
+      color: #0b0f19;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    body[data-theme="1win"] .copy-btn,
+    body[data-theme="1xbet"] .copy-btn { color: #ffffff; }
+
+    .copy-btn:active { transform: scale(0.96); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .step {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 15px;
+      align-items: flex-start;
+    }
+
+    .step:last-child { margin-bottom: 0; }
+
+    .num {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    body[data-theme="betandyou"] .num { color: #111622; }
+
+    .step b {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 15px;
+      line-height: 1.35;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 13.8px;
+      line-height: 1.48;
+    }
+
+    .id-chip {
+      display: inline-block;
+      background: rgba(0, 217, 139, 0.14);
+      border: 1px solid rgba(0, 217, 139, 0.45);
+      color: #7effcb;
+      font-family: ui-monospace, monospace;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    .cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 15.5px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      margin-bottom: 11px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .cta:active { transform: scale(0.98); }
+
+    .cta-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    body[data-theme="betandyou"] .cta-primary { color: #0b101d; }
+
+    .cta-secondary {
+      background: rgba(25, 36, 61, 0.9);
+      border: 1px solid var(--border);
+      color: #e8f0ff;
+    }
+
+    .payments {
+      background: rgba(14, 21, 38, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12.8px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-top: 6px;
+    }
+
+    .payments strong { color: #dce7ff; }
+
+    .hidden { display: none !important; }
+
+    .footer {
+      text-align: center;
+      color: #6f80a3;
+      font-size: 12px;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body data-theme="1win">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand" onclick="showHome()">
+        <span class="brand-dot"></span>
+        <span>KRAKEN AI · OFFICIAL HUB</span>
+      </div>
+      <button id="switchGeoBtn" class="switch-btn hidden" onclick="showHome()">🌐 Change GEO</button>
+    </div>
+
+    <!-- HOME / GEO SELECTOR -->
+    <section id="homeView">
+      <span class="badge">STEP 1 · SELECT YOUR COUNTRY</span>
+      <h1>Choose Your Country to Start Registration</h1>
+      <p class="sub">Select your region below to get the official registration link, verified promo code, and instant AI bot activation.</p>
+      <div id="geoGrid" class="geo-grid"></div>
+    </section>
+
+    <!-- GUIDE VIEW -->
+    <section id="guideView" class="hidden"></section>
+
+    <div class="footer">Official Partner Registration Portal · 100% Free Bot Activation</div>
+  </div>
+
+  <script>
+    const GEOS = {
+      br: {
+        code: "br",
+        flag: "🇧🇷",
+        name: "Brasil",
+        subtitle: "Português · PIX · BRL",
+        offer: "1WIN",
+        theme: "1win",
+        pillClass: "pill-1win",
+        rtl: false,
+        switchLabel: "🌐 Trocar País",
+        badge: "KRAKEN AI · 1WIN BRASIL",
+        title: "Cadastro Oficial 1win em 2 Minutos",
+        sub: "Siga os 3 passos abaixo para criar sua conta oficial sincronizada com o Kraken AI e liberar saques instantâneos via PIX.",
+        promoLabel: "Código Promocional Oficial:",
+        promo: "VLK888",
+        copyLabel: "Copiar",
+        copiedLabel: "Copiado ✓",
+        steps: [
+          {
+            title: "Abra o link oficial de cadastro",
+            text: "Toque no botão principal abaixo para acessar o formulário oficial da 1win Brasil e escolha a moeda <b>BRL</b>."
+          },
+          {
+            title: "Insira o código promocional VLK888",
+            text: "Clique em «Adicionar código promocional» e cole <b>VLK888</b> para sincronizar sua conta com o algoritmo e liberar o bônus."
+          },
+          {
+            title: "Envie seu ID no bot do Telegram",
+            text: "Após o cadastro, abra o bot oficial e envie seu ID para ativar os sinais gratuitos de Aviator e Mines."
+          }
+        ],
+        ctaReg: "🚀 Criar Conta Oficial na 1win ↗",
+        regUrl: "https://r1wclcs.com/casino/list?open=register&p=fp3a",
+        passSub1: true,
+        ctaBot: "💬 Ativar Sinais (@kraken_ai_predict_br_bot) ↗",
+        botUrl: "https://t.me/kraken_ai_predict_br_bot",
+        payTitle: "Pagamentos suportados:",
+        payText: "PIX instantâneo (depósito e saque direto na sua conta)."
+      },
+      sy: {
+        code: "sy",
+        flag: "🇸🇾",
+        name: "سوريا · Syria",
+        subtitle: "العربية · Sham Cash / Syriatel",
+        offer: "1XBET",
+        theme: "1xbet",
+        pillClass: "pill-1xbet",
+        rtl: true,
+        switchLabel: "🌐 تغيير البلد",
+        badge: "VIP PREDICTOR · 1XBET SYRIA",
+        title: "التسجيل الرسمي في 1xBet بدقيقة واحدة",
+        sub: "سجّل بنقرة واحدة (1-Click) بدون الحاجة لرقم موبايل، احصل على رقم ID جديد يبدأ بـ <span class='id-chip'>191...</span>، وفعل البوت مجاناً.",
+        promoLabel: "البروموكود الرسمي:",
+        promo: "KRAKEN888",
+        copyLabel: "نسخ الكود",
+        copiedLabel: "تم النسخ ✓",
+        steps: [
+          {
+            title: "افتح الرابط الرسمي واختر التسجيل بنقرة واحدة",
+            text: "اختر البلد «سوريا» والعملة SYP أو USD، وأدخل البروموكود <b>KRAKEN888</b>."
+          },
+          {
+            title: "احفظ لقطة شاشة لاسم المستخدم والـ ID الجديد",
+            text: "سيظهر رقم حسابك (ID) فوراً — تأكد أنه حساب جديد يبدأ بالأرقام <span class='id-chip'>191...</span>."
+          },
+          {
+            title: "أرسل صورة الـ ID إلى البوت لتفعيل الإشارات",
+            text: "أغلق الـ VPN عند الشحن لتظهر طرق الدفع السورية بسهولة، ثم راسل البوت مباشرة."
+          }
+        ],
+        ctaReg: "🚀 التسجيل الرسمي في 1xBet ↗",
+        regUrl: "https://reffpa.com/L?tag=d_5547148m_69917c_&site=5547148&ad=69917&r=registration",
+        ctaBot: "💬 تفعيل البوت مع عمر (@AiPredictor2_bot) ↗",
+        botUrl: "https://t.me/AiPredictor2_bot",
+        payTitle: "طرق الشحن والسحب في سوريا:",
+        payText: "شام كاش (Sham Cash)، سيرياتيل كاش، MTN كاش أو وكيل محلي."
+      },
+      ph: {
+        code: "ph",
+        flag: "🇵🇭",
+        name: "Philippines",
+        subtitle: "English · GCash / Maya · PHP",
+        offer: "1XBET",
+        theme: "1xbet",
+        pillClass: "pill-1xbet",
+        rtl: false,
+        switchLabel: "🌐 Change Country",
+        badge: "LAKAN AI · 1XBET PHILIPPINES",
+        title: "Official 1xBet PH Registration (1-Click)",
+        sub: "Create your new synced 1xBet account in 30 seconds, get your new <span class='id-chip'>191...</span> Player ID, and activate AI signals for free.",
+        promoLabel: "Official Promo Code:",
+        promo: "M5CS",
+        copyLabel: "Copy",
+        copiedLabel: "Copied ✓",
+        steps: [
+          {
+            title: "Open the Official 1xBet PH Link",
+            text: "Select <b>One-Click</b> registration, Country: <b>Philippines</b>, Currency: <b>PHP</b>, and enter promo code <b>M5CS</b>."
+          },
+          {
+            title: "Save Your Credentials & Check Your New ID",
+            text: "Take a screenshot of your login and confirm your new Player ID starts with <span class='id-chip'>191...</span>."
+          },
+          {
+            title: "Send Your ID Screenshot to the Bot",
+            text: "Open our Telegram bot below and send your ID to unlock instant Aviator & Crash signals."
+          }
+        ],
+        ctaReg: "🚀 Register Official 1xBet PH Account ↗",
+        regUrl: "https://refpa49168.com/L?tag=d_3316638m_14189c_&site=3316638&ad=14189&r=registration",
+        ctaBot: "💬 Activate Signals (@Lakan_Hack_bot) ↗",
+        botUrl: "https://t.me/Lakan_Hack_bot",
+        payTitle: "Local PH Payment Methods:",
+        payText: "GCash, Maya (PayMaya), GrabPay & major Philippine banks."
+      },
+      eg: {
+        code: "eg",
+        flag: "🇪🇬",
+        name: "مصر · Egypt",
+        subtitle: "العربية · Vodafone Cash / InstaPay",
+        offer: "1XBET",
+        theme: "1xbet",
+        pillClass: "pill-1xbet",
+        rtl: true,
+        switchLabel: "🌐 تغيير البلد",
+        badge: "EGYPT OFFICIAL · 1XBET",
+        title: "التسجيل الرسمي في 1xBet مصر بدقيقة واحدة",
+        sub: "أنشئ حسابك الجديد بنقرة واحدة (1-Click)، واحصل على رقم ID يبدأ بـ <span class='id-chip'>191...</span> لتفعيل البوت مجاناً.",
+        promoLabel: "البروموكود الرسمي لمصر:",
+        promo: "EGPGOW",
+        copyLabel: "نسخ الكود",
+        copiedLabel: "تم النسخ ✓",
+        steps: [
+          {
+            title: "افتح رابط التسجيل الرسمي واختر (بنقرة واحدة)",
+            text: "اختر البلد «مصر» والعملة <b>EGP</b>، وأدخل البروموكود <b>EGPGOW</b> في خانة الرمز الترويجي."
+          },
+          {
+            title: "احفظ بيانات الدخول وتأكد من رقم الـ ID",
+            text: "التقط صورة لرقم الحساب وكلمة السر وتأكد أن الـ ID الجديد يبدأ بـ <span class='id-chip'>191...</span>."
+          },
+          {
+            title: "أرسل رقم الـ ID إلى البوت الرسمي",
+            text: "افتح البوت بالأسفل وأرسل الـ ID لربط حسابك وتشغيل الإشارات فوراً."
+          }
+        ],
+        ctaReg: "🚀 التسجيل الرسمي في 1xBet مصر ↗",
+        regUrl: "https://reffpa.com/L?tag=d_4127419m_18607c_&site=4127419&ad=18607&r=registration",
+        ctaBot: "💬 تفعيل البوت (@Mohamed_Yilmaz_bot) ↗",
+        botUrl: "https://t.me/Mohamed_Yilmaz_bot",
+        payTitle: "طرق الإيداع والسحب في مصر:",
+        payText: "فودافون كاش (Vodafone Cash)، إنستاباي (InstaPay)، اتصالات كاش وأورنج كاش."
+      },
+      cd: {
+        code: "cd",
+        flag: "🇨🇩",
+        name: "RD Congo (Kinshasa)",
+        subtitle: "Français · M-Pesa / Orange / Airtel",
+        offer: "1XBET",
+        theme: "1xbet",
+        pillClass: "pill-1xbet",
+        rtl: false,
+        switchLabel: "🌐 Changer de pays",
+        badge: "AFRIQUE VIP · 1XBET CONGO",
+        title: "Inscription Officielle 1xBet en 1 Clic",
+        sub: "Créez votre nouveau compte 1xBet synchronisé, obtenez votre ID commençant par <span class='id-chip'>191...</span> et activez le bot gratuitement.",
+        promoLabel: "Code Promo Officiel :",
+        promo: "KNB777",
+        copyLabel: "Copier",
+        copiedLabel: "Copié ✓",
+        steps: [
+          {
+            title: "Ouvrez le lien officiel et choisissez « En un clic »",
+            text: "Sélectionnez Pays : <b>RD Congo</b>, Devise : <b>CDF</b> ou <b>USD</b>, puis entrez le code promo <b>KNB777</b>."
+          },
+          {
+            title: "Enregistrez votre identifiant (ID 191...)",
+            text: "Faites une capture d'écran de vos identifiants et vérifiez que votre nouvel ID commence par <span class='id-chip'>191...</span>."
+          },
+          {
+            title: "Envoyez votre ID au bot Telegram",
+            text: "Cliquez sur le bouton du bot ci-dessous et envoyez votre ID pour débloquer les signaux VIP."
+          }
+        ],
+        ctaReg: "🚀 Créer un compte officiel 1xBet ↗",
+        regUrl: "https://reffpa.com/L?tag=d_2843259m_97c_&site=2843259&ad=97&r=registration",
+        ctaBot: "💬 Activer le Bot (@Caleb_Hack_bot) ↗",
+        botUrl: "https://t.me/Caleb_Hack_bot",
+        payTitle: "Paiements mobiles acceptés :",
+        payText: "M-Pesa, Orange Money, Airtel Money & Afrimoney."
+      },
+      "af-fr": {
+        code: "af-fr",
+        flag: "🌍",
+        name: "Afrique (FR / XOF)",
+        subtitle: "Français · Orange Money / Wave / MTN",
+        offer: "BetAndYou",
+        theme: "betandyou",
+        pillClass: "pill-betandyou",
+        rtl: false,
+        switchLabel: "🌐 Changer de région",
+        badge: "KRAKEN AI XOF · BETANDYOU",
+        title: "Inscription Officielle BetAndYou (1 Clic)",
+        sub: "Créez votre compte BetAndYou synchronisé en 30 secondes, recevez votre nouvel ID <span class='id-chip'>191...</span> et lancez Kraken AI gratuitement.",
+        promoLabel: "Code Promo Officiel :",
+        promo: "XXOR",
+        copyLabel: "Copier",
+        copiedLabel: "Copié ✓",
+        steps: [
+          {
+            title: "Ouvrez le lien officiel BetAndYou",
+            text: "Choisissez l'inscription <b>En un clic</b>, sélectionnez votre pays (XOF/XAF) et entrez le code promo <b>XXOR</b>."
+          },
+          {
+            title: "Sauvegardez votre nouvel ID (191...)",
+            text: "Notez votre mot de passe et vérifiez que votre nouveau numéro de compte commence par <span class='id-chip'>191...</span>."
+          },
+          {
+            title: "Envoyez votre ID dans le bot Telegram",
+            text: "Ouvrez le bot de Jeffrey ci-dessous et envoyez votre ID pour activer les prédictions."
+          }
+        ],
+        ctaReg: "🚀 S'inscrire sur BetAndYou ↗",
+        regUrl: "https://refpa69905.com/L?tag=d_5160092m_128937c_ald&site=5160092&ad=128937",
+        ctaBot: "💬 Activer Kraken AI (@Jeffrey_Kraken_AI_bot) ↗",
+        botUrl: "https://t.me/Jeffrey_Kraken_AI_bot",
+        payTitle: "Méthodes de paiement Afrique FR :",
+        payText: "Orange Money, Wave, MTN MoMo, Moov Money."
+      },
+      "af-en": {
+        code: "af-en",
+        flag: "🌍",
+        name: "Africa (English)",
+        subtitle: "English · Ghana / Nigeria / Zambia",
+        offer: "BetAndYou",
+        theme: "betandyou",
+        pillClass: "pill-betandyou",
+        rtl: false,
+        switchLabel: "🌐 Change Region",
+        badge: "KRAKEN AI · BETANDYOU AFRICA",
+        title: "Official BetAndYou Registration (1-Click)",
+        sub: "Create your new synced BetAndYou account in 30 seconds, get your new <span class='id-chip'>191...</span> Player ID, and activate Kraken AI for free.",
+        promoLabel: "Official Promo Code:",
+        promo: "XXOR",
+        copyLabel: "Copy",
+        copiedLabel: "Copied ✓",
+        steps: [
+          {
+            title: "Open the Official BetAndYou Link",
+            text: "Choose <b>One-Click</b> registration, pick your country & local currency, and enter promo code <b>XXOR</b>."
+          },
+          {
+            title: "Save Your Login & Check Your New ID",
+            text: "Screenshot your credentials and confirm your new account ID starts with <span class='id-chip'>191...</span>."
+          },
+          {
+            title: "Send Your ID to Jeffrey's Telegram Bot",
+            text: "Tap the bot button below and send your ID screenshot to unlock free AI signals."
+          }
+        ],
+        ctaReg: "🚀 Register Official BetAndYou Account ↗",
+        regUrl: "https://refpa69905.com/L?tag=d_5160092m_128937c_ald&site=5160092&ad=128937",
+        ctaBot: "💬 Activate Kraken AI (@Jeffrey_Kraken_bot) ↗",
+        botUrl: "https://t.me/Jeffrey_Kraken_bot",
+        payTitle: "Supported Local Payments:",
+        payText: "MTN Mobile Money, Airtel Money, OPay, PalmPay & Local Bank Transfer."
+      }
+    };
+
+    const ORDER = ["br", "sy", "ph", "eg", "cd", "af-fr", "af-en"];
+    const params = new URLSearchParams(window.location.search);
+
+    function buildRegUrl(g) {
+      let url = g.regUrl;
+      if (g.passSub1) {
+        const sub1 = params.get("sub1") || params.get("clickid");
+        if (sub1) {
+          url += (url.includes("?") ? "&" : "?") + "sub1=" + encodeURIComponent(sub1);
+        }
+      }
+      return url;
+    }
+
+    function renderHome() {
+      const grid = document.getElementById("geoGrid");
+      grid.innerHTML = ORDER.map((key) => {
+        const g = GEOS[key];
+        return `
+          <button class="geo-card" onclick="openGeo('${g.code}')">
+            <div class="geo-left">
+              <span class="geo-flag">${g.flag}</span>
+              <div>
+                <div class="geo-name">${g.name}</div>
+                <div class="geo-meta">${g.subtitle}</div>
+              </div>
+            </div>
+            <span class="offer-pill ${g.pillClass}">${g.offer}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function showHome() {
+      document.body.setAttribute("data-theme", "1win");
+      document.documentElement.lang = "en";
+      document.getElementById("homeView").classList.remove("hidden");
+      document.getElementById("guideView").classList.add("hidden");
+      document.getElementById("switchGeoBtn").classList.add("hidden");
+      const url = new URL(window.location.href);
+      url.searchParams.delete("geo");
+      window.history.replaceState({}, "", url.toString());
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openGeo(code, updateHistory = true) {
+      const g = GEOS[code];
+      if (!g) return showHome();
+
+      document.body.setAttribute("data-theme", g.theme);
+      document.documentElement.lang = g.rtl ? "ar" : (code === "br" ? "pt-BR" : (code === "cd" || code === "af-fr" ? "fr" : "en"));
+
+      const switchBtn = document.getElementById("switchGeoBtn");
+      switchBtn.textContent = g.switchLabel;
+      switchBtn.classList.remove("hidden");
+
+      const guide = document.getElementById("guideView");
+      guide.className = g.rtl ? "rtl" : "";
+      guide.innerHTML = `
+        <span class="badge">${g.flag} ${g.badge}</span>
+        <h1>${g.title}</h1>
+        <p class="sub">${g.sub}</p>
+
+        <div class="promo-box">
+          <div>
+            <div class="promo-label">${g.promoLabel}</div>
+            <div class="promo-code" id="activePromo">${g.promo}</div>
+          </div>
+          <button class="copy-btn" onclick="copyPromo(this, '${g.promo}', '${g.copiedLabel}', '${g.copyLabel}')">${g.copyLabel}</button>
+        </div>
+
+        <div class="card">
+          ${g.steps.map((s, idx) => `
+            <div class="step">
+              <div class="num">${idx + 1}</div>
+              <div>
+                <b>${s.title}</b>
+                <p>${s.text}</p>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+
+        <a class="cta cta-primary" href="${buildRegUrl(g)}" target="_blank" rel="noopener">${g.ctaReg}</a>
+        <a class="cta cta-secondary" href="${g.botUrl}" target="_blank" rel="noopener">${g.ctaBot}</a>
+
+        <div class="payments">
+          <strong>${g.payTitle}</strong> ${g.payText}
+        </div>
+      `;
+
+      document.getElementById("homeView").classList.add("hidden");
+      guide.classList.remove("hidden");
+
+      if (updateHistory) {
+        const url = new URL(window.location.href);
+        url.searchParams.set("geo", code);
+        window.history.replaceState({}, "", url.toString());
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function copyPromo(btn, code, copiedText, defaultText) {
+      const done = () => {
+        btn.textContent = copiedText;
+        setTimeout(() => { btn.textContent = defaultText; }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(done).catch(() => fallbackCopy(code, done));
+      } else {
+        fallbackCopy(code, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      cb();
+    }
+
+    renderHome();
+    const initialGeo = (params.get("geo") || "").toLowerCase().trim();
+    if (initialGeo && GEOS[initialGeo]) {
+      openGeo(initialGeo, false);
+    }
+  </script>
+</body>
+</html>
