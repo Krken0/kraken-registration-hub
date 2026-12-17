@@ -449,7 +449,8 @@
     const isAdminPreview = params.get("preview") === "all";
     let activeTimers = [];
     let currentGeo = null;
-    let fallbackIdx = 0;
+    let topicCounters = {};
+    let lastSpikeChatAt = 0;
 
     function clearTimers() {
       activeTimers.forEach((id) => clearInterval(id));
@@ -491,7 +492,8 @@
       const g = window.GEOS[code];
       if (!g) return showRestricted();
       currentGeo = g;
-      fallbackIdx = 0;
+      topicCounters = {};
+      lastSpikeChatAt = 0;
 
       hideAll();
       document.body.setAttribute("data-theme", g.theme);
@@ -613,6 +615,27 @@
 
         document.getElementById("nodePing").textContent = (22 + Math.floor(Math.random() * 19)) + "ms";
         document.getElementById("nodeOnline").textContent = (g.onlineBase + Math.floor(Math.random() * 40 - 20)) + " online";
+
+        // Live reaction in chat when a big multiplier (>= 4.5x) hits the Aviator tape
+        const nowMs = Date.now();
+        if (parseFloat(m) >= 4.5 && g.chatSpikeReactions && g.chatSpikeReactions.length && (nowMs - lastSpikeChatAt > 24000)) {
+          lastSpikeChatAt = nowMs;
+          const peers = g.chatPeers || [{ user: g.chatMod, city: "" }];
+          const peer = peers[Math.floor(Math.random() * peers.length)];
+          const tpl = g.chatSpikeReactions[Math.floor(Math.random() * g.chatSpikeReactions.length)];
+          const typingEl = document.getElementById("chatTyping");
+          setTimeout(() => {
+            if (currentGeo !== g) return;
+            if (typingEl) typingEl.textContent = `${peer.user} ${g.chatTyping}`;
+            setTimeout(() => {
+              if (currentGeo !== g) return;
+              if (typingEl) typingEl.textContent = "";
+              if (window.__appendChatMsg) {
+                window.__appendChatMsg({ user: peer.user, city: peer.city, mod: false, text: tpl.replace("{x}", m + "x") }, false);
+              }
+            }, 1500);
+          }, 1200);
+        }
       }, 5500));
 
       let sec = 38;
@@ -638,7 +661,8 @@
         div.className = "msg" + (item.mod ? " mod" : "") + (isMe ? " me" : "");
         const head = document.createElement("div");
         head.className = "msg-head";
-        head.innerHTML = `<span class="msg-name ${item.mod ? "mod" : ""}">${item.user}${item.city ? " · " + item.city : ""}</span><span class="mono">${ts}</span>`;
+        const replyTag = item.replyTo ? ` <span style="color:var(--text-3);font-weight:400;">→ ${item.replyTo}</span>` : "";
+        head.innerHTML = `<span class="msg-name ${item.mod ? "mod" : ""}">${item.user}${item.city ? " · " + item.city : ""}${replyTag}</span><span class="mono">${ts}</span>`;
         const body = document.createElement("div");
         body.textContent = item.text;
         div.appendChild(head);
@@ -647,7 +671,7 @@
         chatBox.scrollTop = chatBox.scrollHeight;
       }
 
-      for (let i = 0; i < Math.min(3, msgs.length); i++) addMsg(msgs[idx++]);
+      for (let i = 0; i < Math.min(4, msgs.length); i++) addMsg(msgs[idx++]);
 
       activeTimers.push(setInterval(() => {
         if (idx >= msgs.length) return;
@@ -657,31 +681,59 @@
           if (currentGeo !== g) return;
           typingEl.textContent = "";
           addMsg(next);
-        }, 1800);
-      }, 7000));
+        }, 1700);
+      }, 6800));
 
       window.__appendChatMsg = addMsg;
     }
 
-    function pickContextualReply(g, rawText) {
+    function nextVariant(key, list) {
+      const arr = Array.isArray(list) ? list : [list || ""];
+      const i = topicCounters[key] || 0;
+      topicCounters[key] = i + 1;
+      return arr[i % arr.length];
+    }
+
+    function randomPeer(g) {
+      const peers = g.chatPeers || [{ user: g.chatMod, city: "" }];
+      return peers[Math.floor(Math.random() * peers.length)];
+    }
+
+    function pickContextualReplies(g, rawText) {
       const t = rawText.toLowerCase();
       const r = g.chatReplies || {};
-      if (/(scam|fake|legit|real|trust|обман|развод|скам|نصب|حقيقي|بجد|مضمون|سحب|withdraw|saque|golpe|furada|funciona|arnaque|fiable|sérieux|retrait|pix|gcash|sham|vodafone|mpesa|wave)/.test(t)) {
-        return { user: g.chatPeer || g.chatMod, city: "", mod: false, text: r.scam };
+      const peer = randomPeer(g);
+
+      if (/(scam|fake|legit|real|trust|обман|развод|скам|правда|вывод|نصب|حقيقي|بجد|مضمون|سحب|withdraw|saque|golpe|furada|funciona|arnaque|fiable|sérieux|retrait|pix|gcash|sham|vodafone|mpesa|wave)/.test(t)) {
+        const res = [{ user: peer.user, city: peer.city, mod: false, replyTo: "You", text: nextVariant("scam", r.scam) }];
+        if (r.scamFollowup && (topicCounters["scam"] === 1)) {
+          res.push({ user: g.chatMod, city: "Admin", mod: true, replyTo: "You", text: r.scamFollowup });
+        }
+        return res;
       }
-      if (/(191|old|account|id|promo|code|قديم|حساب|كود|رقم|antig|conta|ancien|compte)/.test(t)) {
-        return { user: g.chatMod, city: "Admin", mod: true, text: r.account };
+      if (/(191|old|account|id|promo|code|старый|аккаунт|промо|قديم|حساب|كود|رقم|antig|conta|ancien|compte)/.test(t)) {
+        return [{ user: g.chatMod, city: "Admin", mod: true, replyTo: "You", text: nextVariant("account", r.account) }];
       }
-      if (/(deposit|min|money|how much|pay|шх|شحن|إيداع|كم|بكام|depósito|valor|quanto|dépôt|combien)/.test(t)) {
-        return { user: g.chatMod, city: "Admin", mod: true, text: r.deposit };
+      if (/(new|first|begin|start|how to|новичок|впервые|начать|как нач|جديد|أبدأ|ازاي|إزاي|iniciante|começar|début|commencer)/.test(t)) {
+        return [{ user: peer.user, city: peer.city, mod: false, replyTo: "You", text: nextVariant("newbie", r.newbie) }];
       }
-      if (/(hi|hello|hey|start|help|привет|سلام|مرحبا|اهلا|oi|olá|fala|bonjour|salut|bonsoir)/.test(t)) {
-        return { user: g.chatMod, city: "Admin", mod: true, text: r.hello };
+      if (/(deposit|min|money|how much|pay|депозит|минимал|сколько|شحن|إيداع|كم|بكام|depósito|valor|quanto|dépôt|combien)/.test(t)) {
+        return [{ user: peer.user, city: peer.city, mod: false, replyTo: "You", text: nextVariant("deposit", r.deposit) }];
       }
-      const fb = Array.isArray(r.fallback) ? r.fallback : [r.fallback || ""];
-      const text = fb[fallbackIdx % fb.length];
-      fallbackIdx++;
-      return { user: g.chatMod, city: "Admin", mod: true, text };
+      if (/(aviator|mines|apple|game|игра|طيارة|لعبة|jogo|jeu)/.test(t)) {
+        return [{ user: peer.user, city: peer.city, mod: false, replyTo: "You", text: nextVariant("game", r.game) }];
+      }
+      if (/(thank|thx|ok|cool|nice|спасибо|понял|круто|удачи|شكرا|تمام|يسلمو|valeu|obrigad|show|merci|super)/.test(t)) {
+        return [{ user: peer.user, city: peer.city, mod: false, replyTo: "You", text: nextVariant("thanks", r.thanks) }];
+      }
+      if (/(hi|hello|hey|how are|привет|как дела|здорова|ку|سلام|مرحبا|اهلا|أهلا|كيفك|اخبار|أخبار|oi|olá|fala|tudo bem|bonjour|salut|bonsoir|ça va)/.test(t)) {
+        const res = [{ user: peer.user, city: peer.city, mod: false, replyTo: "You", text: nextVariant("hello", r.hello) }];
+        if (r.helloFollowup && (topicCounters["hello"] === 1)) {
+          res.push({ user: g.chatMod, city: "Admin", mod: true, replyTo: "You", text: r.helloFollowup });
+        }
+        return res;
+      }
+      return [{ user: peer.user, city: peer.city, mod: false, replyTo: "You", text: nextVariant("fallback", r.fallback) }];
     }
 
     function sendQuick(text) {
@@ -702,18 +754,26 @@
       window.__appendChatMsg({ user: "You", city: "", mod: false, text }, true);
 
       const g = currentGeo;
-      const reply = pickContextualReply(g, text);
+      const replies = pickContextualReplies(g, text);
       const typingEl = document.getElementById("chatTyping");
 
-      setTimeout(() => {
-        if (currentGeo !== g) return;
-        typingEl.textContent = `${reply.user} ${g.chatTyping}`;
+      let delay = 650;
+      replies.forEach((reply) => {
+        const startAt = delay;
+        const finishAt = startAt + 1500;
+        delay = finishAt + 900;
+
+        setTimeout(() => {
+          if (currentGeo !== g) return;
+          typingEl.textContent = `${reply.user} ${g.chatTyping}`;
+        }, startAt);
+
         setTimeout(() => {
           if (currentGeo !== g) return;
           typingEl.textContent = "";
           window.__appendChatMsg(reply, false);
-        }, 1600);
-      }, 700);
+        }, finishAt);
+      });
     }
 
     function verifyPromo() {

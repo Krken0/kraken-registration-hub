@@ -54,32 +54,73 @@ window.GEOS = {
     botUrl: "https://t.me/kraken_ai_predict_br_bot",
     payTitle: "Pagamentos",
     payText: "PIX instantâneo 24h direto na sua conta.",
-    chatTitle: "Chat da comunidade · Brasil",
+    chatTitle: "Chat ao vivo · Brasil",
     chatOnlineText: "online",
     chatTyping: "digitando...",
-    chatPlaceholder: "Escreva sua pergunta...",
+    chatPlaceholder: "Mande um oi ou pergunte algo...",
     chatSend: "Enviar",
-    chatQuick: ["Isso funciona mesmo?", "Já tenho conta", "Qual depósito mínimo?"],
+    chatQuick: ["Oi, tudo bem?", "Isso funciona mesmo?", "Sou iniciante, como começar?"],
     chatMod: "Matheus",
-    chatPeer: "Lucas M.",
+    chatPeers: [
+      { user: "Lucas M.", city: "RJ" },
+      { user: "Camila F.", city: "MG" },
+      { user: "Bruno K.", city: "BA" },
+      { user: "Gabriel T.", city: "SC" }
+    ],
+    chatSpikeReactions: [
+      "Alguém viu esse {x} agora?!",
+      "Caramba, bateu {x} liso demais",
+      "Peguei 2.20x antes desse {x}, tá pagando bem hoje"
+    ],
     chatReplies: {
-      scam: "Você não transfere nada pra ninguém — o saldo fica 100% na sua própria conta 1win e o saque cai no PIX direto pro seu CPF. Testei com R$ 50 primeiro pra confirmar.",
-      account: "Conta antiga não sincroniza com o servidor. Precisa abrir uma conta nova pelo link oficial usando VLK888 pra API reconhecer seu ID.",
-      deposit: "Não tem valor obrigatório alto, a maioria começa com R$ 50 a R$ 100 só pra testar as entradas de 2.0x com calma.",
-      hello: "Fala! Bem-vindo. É bem simples: cria a conta nova com o código VLK888 aqui em cima e manda seu ID lá no @kraken_ai_predict_br_bot.",
+      hello: [
+        "Opa, tudo ótimo por aqui! Acabei de fechar 3 entradas seguidas no Aviator. Primeira vez aqui?",
+        "Salve! Tudo tranquilo, a onda hoje tá bem estável. Você já joga Aviator ou tá começando agora?"
+      ],
+      helloFollowup: "Bem-vindo! Se precisar de ajuda pra sincronizar a conta com VLK888, só chamar aqui.",
+      newbie: [
+        "Relaxa, eu também comecei do zero essa semana. Cria a conta nova com VLK888, testa com banca pequena (R$ 50) e sempre sai em 2.0x.",
+        "Pra quem tá começando o mais seguro é não inventar moda: segue o sinal do bot, bate a meta do dia e saca no PIX."
+      ],
+      scam: [
+        "Você não transfere nada pra ninguém — o saldo fica 100% na sua própria conta 1win e o saque cai no PIX direto pro seu CPF.",
+        "Eu fiquei com o mesmo medo ontem. Testei com R$ 50 e saquei R$ 240 no PIX em 8 minutos pra confirmar."
+      ],
+      scamFollowup: "Exato, ninguém aqui pede dinheiro ou senha. Seu dinheiro fica só na sua conta 1win.",
+      account: [
+        "Conta antiga não sincroniza com o servidor. Precisa abrir uma conta nova pelo link oficial usando VLK888 pra API reconhecer seu ID.",
+        "Eu tentei usar minha conta velha também e não foi. Criei uma nova com VLK888 e liberou na hora."
+      ],
+      deposit: [
+        "Não precisa colocar muito, a maioria começa com R$ 50 a R$ 100 só pra testar as entradas de 2.0x com calma.",
+        "Comecei com R$ 60 ontem e já multipliquei. O importante é gestão de banca."
+      ],
+      game: [
+        "Hoje o Aviator tá bem previsível nas saídas de 2.0x–2.5x. Mines também tá bom com 3 minas.",
+        "Prefiro Aviator porque as rodadas são rápidas, mas quando quero ir mais calmo vou no Mines."
+      ],
+      thanks: [
+        "Tmj! Boa sorte nas entradas, lembra de sacar o lucro no PIX sem ganância.",
+        "Valeu! Qualquer coisa manda aqui no chat depois como foi sua primeira sessão."
+      ],
       fallback: [
-        "Para liberar sem erro, faz o cadastro pelo botão oficial com VLK888 e envia o ID no @kraken_ai_predict_br_bot.",
-        "Qualquer dúvida sobre o acesso, basta enviar seu novo ID no bot que o sistema verifica na hora."
+        "Boa! Você já chegou a criar sua conta nova com VLK888 ou ainda tá observando o histórico?",
+        "Se quiser testar hoje, cria a conta pelo botão oficial com VLK888 e manda o ID lá no @kraken_ai_predict_br_bot.",
+        "A galera aqui costuma fazer 4 ou 5 entradas rápidas no Aviator e já encerra o dia no verde."
       ]
     },
     chatMessages: [
-      { user: "Rafael S.", city: "SP", text: "Pessoal, primeira vez aqui... isso funciona mesmo ou é conversa?" },
-      { user: "Lucas M.", city: "RJ", text: "Também duvidei ontem. Testei com R$ 50 seguindo saída em 2.0x e saquei R$ 240 no PIX em menos de 10 min." },
-      { user: "Camila F.", city: "MG", text: "O segredo é respeitar o limite diário. Fiz 4 entradas hoje de manhã e já parei no lucro." },
-      { user: "Diego R.", city: "PR", text: "Coloquei meu ID antigo e não liberou, normal?" },
+      { user: "Camila F.", city: "MG", text: "Boa noite pessoal, como estão as entradas hoje?" },
+      { user: "Lucas M.", city: "RJ", text: "Boa! Acabei de fechar +R$ 320 no Aviator e já saquei no PIX." },
+      { user: "Rafael S.", city: "SP", text: "Oi gente, primeira vez aqui... isso funciona mesmo ou é conversa?" },
+      { user: "Bruno K.", city: "BA", text: "Fala Rafael, eu também duvidei no começo. Como o saldo fica na minha própria conta 1win, testei com R$ 50 e deu super certo." },
+      { user: "Camila F.", city: "MG", text: "O segredo é não ser ganancioso, sair em 2.0x–2.5x e respeitar a meta." },
+      { user: "Diego R.", city: "PR", text: "Coloquei meu ID antigo e o bot recusou, normal?" },
       { user: "Matheus", city: "Admin", mod: true, text: "Normal sim, Diego. Só conta nova criada com VLK888 sincroniza com o servidor. Cria uma nova e testa no verificador acima." },
-      { user: "Bruno K.", city: "BA", text: "Fiz conta nova com VLK888 e ativou em 1 minuto no bot." },
-      { user: "Rafael S.", city: "SP", text: "Faz sentido já que o saldo fica na minha própria conta. Vou testar agora." }
+      { user: "Gabriel T.", city: "SC", text: "Acabou de cair meu PIX de R$ 480, menos de 6 minutos na conta." },
+      { user: "Rafael S.", city: "SP", text: "Show demais, vou criar minha conta agora com VLK888 e testar com R$ 60." },
+      { user: "Diego R.", city: "PR", text: "Criei a conta nova aqui, coloquei o ID no bot e liberou em 30 segundos, valeu!" },
+      { user: "Lucas M.", city: "RJ", text: "Boa sorte galera, vou encerrar por hoje com a meta batida. Amanhã tô de volta." }
     ]
   },
 
@@ -124,29 +165,69 @@ window.GEOS = {
     chatTitle: "دردشة الأعضاء · سوريا",
     chatOnlineText: "متصل",
     chatTyping: "يكتب...",
-    chatPlaceholder: "اكتب سؤالك هنا...",
+    chatPlaceholder: "سلّم على الشباب أو اسأل أي شي...",
     chatSend: "إرسال",
-    chatQuick: ["هل الموضوع مضمون؟", "عندي حساب قديم", "كيف أشحن وأسحب؟"],
+    chatQuick: ["مرحبا كيفكم شباب؟", "هل الموضوع مضمون؟", "أنا جديد كيف أبدأ؟"],
     chatMod: "عمر",
-    chatPeer: "سامر م.",
+    chatPeers: [
+      { user: "سامر م.", city: "حلب" },
+      { user: "يزن ك.", city: "حمص" },
+      { user: "رامي أ.", city: "اللاذقية" },
+      { user: "مجد س.", city: "طرطوس" }
+    ],
+    chatSpikeReactions: [
+      "شفتوا هالـ {x} اللي نزل هلق؟!",
+      "ما شاء الله ضرب {x} مباشرة",
+      "سحبت على 2.30x قبل الـ {x}، الجو ممتاز اليوم"
+    ],
     chatReplies: {
-      scam: "ما بتحول لنا ولا ليرة — رصيدك بيبقى بحسابك الشخصي على 1xBet وبتسحب بنفسك على شام كاش أو سيرياتيل كاش بأي وقت. جرب بمبلغ بسيط بالأول لتتأكد.",
-      account: "الحساب القديم ما بيتربط مع السيرفر الجديد. لازم تسجل حساب جديد بنقرة واحدة بالبروموكود KRAKEN888 حتى يطلع رقمك يبدأ بـ 191.",
-      deposit: "بتقدر تبدأ بمبلغ بسيط لتجربة الإشارات، المهم أغلق الـ VPN وقت الشحن حتى تظهر شام كاش وسيرياتيل كاش وMTN مباشرة.",
-      hello: "أهلاً بك! للتفعيل سجّل حساب جديد من الزر الرسمي مع KRAKEN888 لتأخذ ID يبدأ بـ 191 ثم أرسله إلى @AiPredictor2_bot.",
+      hello: [
+        "أهلاً وسهلاً يا غالي! الحمد لله الأمور تمام، لسه مخلص 3 جولات بربح ممتاز. أول مرة تدخل معنا؟",
+        "يا هلا فيك! الوضع اليوم رايق جداً على الطيارة. عندك حساب جديد ولا لسه بدك تسجل؟"
+      ],
+      helloFollowup: "منور يا طيب، أي سؤال عن التسجيل أو الشحن بسوريا نحنا موجودين.",
+      newbie: [
+        "لا تشيل هم، الموضوع بسيط جداً: سجّل بنقرة واحدة مع KRAKEN888 بيطلع رقمك يبدأ بـ 191، ابعته للبوت وجرب بمبلغ بسيط بالأول.",
+        "أنا كنت جديد متلك الأسبوع الماضي، أهم شي تلتزم بالخروج على 2.0x وما تطمع."
+      ],
+      scam: [
+        "ما بتحول لنا ولا ليرة — رصيدك بيبقى بحسابك الشخصي على 1xBet وبتسحب بنفسك على شام كاش أو سيرياتيل كاش بأي وقت.",
+        "كنت خايف متلك أول يوم، جربت بمبلغ صغير وسحبت على شام كاش خلال 10 دقايق وتأكدت بنفسي."
+      ],
+      scamFollowup: "صحيح 100%، ما حدا بيطلب منك مصاري أو كلمة سر. فلوسك بحسابك الشخصي فقط.",
+      account: [
+        "الحساب القديم ما بيتربط مع السيرفر الجديد. لازم تسجل حساب جديد بنقرة واحدة بالبروموكود KRAKEN888 حتى يطلع رقمك يبدأ بـ 191.",
+        "جربت حسابي القديم وما اشتغل، بس عملت واحد جديد بـ 15 ثانية وطلع 191 وتفعل البوت فوراً."
+      ],
+      deposit: [
+        "بتقدر تبدأ بمبلغ بسيط لتجربة الإشارات، المهم أغلق الـ VPN وقت الشحن حتى تظهر شام كاش وسيرياتيل كاش وMTN مباشرة.",
+        "الشحن سهل جداً بسوريا عن طريق شام كاش أو سيرياتيل كاش، بس تأكد إنك مطفي الـ VPN."
+      ],
+      game: [
+        "الطيارة (Aviator) اليوم ممتازة على 2x–3x، وكمان Mines حلوة إذا بتحب اللعب الهادي.",
+        "أنا شخصياً بشتغل بس على Aviator لأن الجولات سريعة والربح واضح."
+      ],
+      thanks: [
+        "الله يوفقك يا رب! لا تستعجل وخبرنا بالشات بس تسحب أول ربح.",
+        "على راسي يا غالي، بالتوفيق وان شاء الله جلسة كلها أرباح."
+      ],
       fallback: [
+        "يا هلا فيك! جربت تسجل حسابك الجديد بكود KRAKEN888 ولا لسه عم تتفرج على الجولات؟",
         "للتفعيل الصحيح: حساب جديد بالبروموكود KRAKEN888 (ID يبدأ بـ 191) ثم أرسل الرقم إلى @AiPredictor2_bot.",
-        "تأكد من فحص الـ ID في خانة التحقق بالأعلى، وإذا بدأ بـ 191 البوت بيفعلك فوراً."
+        "الشباب هون أغلبهم بيلعبوا 4–5 جولات وبيسحبوا ربحهم على شام كاش مباشرة."
       ]
     },
     chatMessages: [
-      { user: "طارق ح.", city: "دمشق", text: "شباب أول مرة أدخل هون، بصراحة خايف يكون نصب... حدا سحب فعلاً؟" },
-      { user: "سامر م.", city: "حلب", text: "كنت متلك تماماً، جربت بمبلغ بسيط وسحبت على شام كاش خلال 10 دقايق بدون مشاكل." },
-      { user: "يزن ك.", city: "حمص", text: "بس لا تستخدم حسابك القديم، اعمل واحد جديد بيطلع يبدأ بـ 191 وبيشتغل البوت فوراً." },
-      { user: "عمر", city: "Admin", mod: true, text: "تذكير سريع: أغلقوا الـ VPN عند الشحن حتى تظهر شام كاش وسيرياتيل كاش بشكل طبيعي." },
-      { user: "رامي أ.", city: "اللاذقية", text: "اليوم 3 جولات ورا بعض فوق 2.5x وسكرت الجلسة بربح." },
+      { user: "يزن ك.", city: "حمص", text: "مساء الخير شباب، كيف الوضع اليوم على الطيارة؟" },
+      { user: "رامي أ.", city: "اللاذقية", text: "مساء النور! والله اليوم ممتاز، خلصت 4 جولات بربح وسحبت على شام كاش." },
+      { user: "طارق ح.", city: "دمشق", text: "مرحبا شباب، أول مرة أدخل هون... بصراحة خايف يكون نصب، حدا سحب فعلاً؟" },
+      { user: "سامر م.", city: "حلب", text: "أهلاً طارق، كنت متلك تماماً أول يوم. جربت بمبلغ بسيط وسحبت على شام كاش خلال 10 دقايق بدون أي مشكلة." },
+      { user: "مجد س.", city: "طرطوس", text: "أهم شي لا تستخدم حسابك القديم، اعمل واحد جديد بيطلع الـ ID يبدأ بـ 191." },
+      { user: "عمر", city: "Admin", mod: true, text: "يعطيكم العافية شباب. تذكير: أغلقوا الـ VPN عند الشحن حتى تظهر شام كاش وسيرياتيل كاش بشكل طبيعي." },
       { user: "طارق ح.", city: "دمشق", text: "يعني ما بدها رقم موبايل؟ بنقرة واحدة بس؟" },
-      { user: "سامر م.", city: "حلب", text: "اي بنقرة واحدة مع KRAKEN888 واحفظ صورة للـ ID وكلمة السر." }
+      { user: "سامر م.", city: "حلب", text: "اي بنقرة واحدة مع KRAKEN888 واحفظ صورة للـ ID وكلمة السر." },
+      { user: "مجد س.", city: "طرطوس", text: "وصل السحب عندي هلق 580 ألف ليرة، الحمد لله نظام مرتب." },
+      { user: "طارق ح.", city: "دمشق", text: "تمام الله يجزيكم الخير، هلق رح سجل وجرب بمبلغ بسيط." }
     ]
   },
 
@@ -188,31 +269,69 @@ window.GEOS = {
     botUrl: "https://t.me/Lakan_Hack_bot",
     payTitle: "Payments",
     payText: "GCash, Maya (PayMaya) and local PH banks.",
-    chatTitle: "Community chat · Philippines",
+    chatTitle: "Live chat · Philippines",
     chatOnlineText: "online",
     chatTyping: "typing...",
-    chatPlaceholder: "Ask a question...",
+    chatPlaceholder: "Say hi or ask anything...",
     chatSend: "Send",
-    chatQuick: ["Is this legit?", "Why 191 ID?", "GCash withdrawal?"],
+    chatQuick: ["Hi guys, how's it going?", "Is this legit?", "First time, how to start?"],
     chatMod: "Lakan",
-    chatPeer: "Jayson R.",
+    chatPeers: [
+      { user: "Jayson R.", city: "Cebu" },
+      { user: "Carlo V.", city: "Davao" },
+      { user: "Bea L.", city: "Makati" },
+      { user: "Paolo G.", city: "QC" }
+    ],
+    chatSpikeReactions: [
+      "Did you guys see that {x} just now?!",
+      "Clean {x} hit right there",
+      "Cashed out at 2.15x before that {x}, solid session today"
+    ],
     chatReplies: {
-      scam: "You never send money to anyone here. Your balance stays inside your own 1xBet account and you withdraw straight to GCash or Maya.",
-      account: "Old accounts are not linked to the updated API. Register a fresh 1-Click account with M5CS so you get a new 191... Player ID.",
-      deposit: "Most new users start small with ₱500–₱1,000 via GCash or Maya just to test the 2.0x exits first.",
-      hello: "Welcome! Create a fresh 1-Click account with M5CS above to get a 191... ID, then send it to @Lakan_Hack_bot.",
+      hello: [
+        "Hey! Doing great here, just hit 3 clean rounds on Aviator. First time checking this out?",
+        "Yo welcome! Rounds are super smooth today. You already playing or just starting?"
+      ],
+      helloFollowup: "Welcome bro! Let us know if you need help getting your 191 ID synced.",
+      newbie: [
+        "Super easy to start: register 1-Click with M5CS so you get a 191... ID, test small with ₱500, and stick to 2.0x exits.",
+        "I was new last week too — just don't get greedy, take 4–5 small wins and withdraw to GCash."
+      ],
+      scam: [
+        "You never send money to anyone here. Your funds stay 100% inside your own 1xBet account and withdraw straight to GCash or Maya.",
+        "I was skeptical too at first, tried ₱500 and cashed out ₱2,600 to GCash in about 8 minutes."
+      ],
+      scamFollowup: "100% true — nobody asks for deposits or passwords, everything stays in your own account.",
+      account: [
+        "Old accounts won't sync with the updated server. Register a fresh 1-Click account with M5CS so your ID starts with 191...",
+        "Had to make a fresh account myself too — took 20 seconds and the 191 ID unlocked the bot right away."
+      ],
+      deposit: [
+        "Most starters go with ₱500–₱1,000 via GCash or Maya just to test safely.",
+        "Started with ₱600 myself and built it up slowly on 2x exits."
+      ],
+      game: [
+        "Aviator is super consistent right now around 2.0x–2.5x. Mines with 3 mines is also chill.",
+        "I stick to Aviator mostly because rounds are quick and easy to track."
+      ],
+      thanks: [
+        "Good luck bro! Lock your profit early and let us know how your first GCash cashout goes.",
+        "Anytime! Stay disciplined and enjoy the session."
+      ],
       fallback: [
-        "Register with M5CS so your new ID starts with 191..., then send it to @Lakan_Hack_bot for instant activation.",
-        "You can test your new ID in the checker above — once it shows green, the bot unlocks immediately."
+        "Nice! Have you already created your fresh 191... account with M5CS or just watching the live rounds?",
+        "Register with M5CS so your ID starts with 191..., then message @Lakan_Hack_bot for instant access."
       ]
     },
     chatMessages: [
-      { user: "Mark D.", city: "Manila", text: "First time here, legit ba to or scam? Anyone withdrew to GCash?" },
-      { user: "Jayson R.", city: "Cebu", text: "Legit bro, tried ₱500 first and cashed out ₱2,600 to GCash in about 8 mins." },
-      { user: "Carlo V.", city: "Davao", text: "Just make sure you use a fresh account with M5CS so you get the 191 ID." },
-      { user: "Lakan", city: "Admin", mod: true, text: "Check your new 191 ID in the field above, then send it to @Lakan_Hack_bot." },
-      { user: "Bea L.", city: "Makati", text: "Last Aviator round hit 4.12x. Stick to 2x–3x and lock profit." },
-      { user: "Mark D.", city: "Manila", text: "Makes sense since funds stay in my own 1xBet account. Registering now." }
+      { user: "Bea L.", city: "Makati", text: "Hey everyone, how are the rounds treating you today?" },
+      { user: "Jayson R.", city: "Cebu", text: "Pretty solid! Just withdrew ₱3,200 to GCash, took less than 10 mins." },
+      { user: "Mark D.", city: "Manila", text: "Hi guys, first time here. Legit ba to or scam?" },
+      { user: "Carlo V.", city: "Davao", text: "Legit bro, I doubted it too at first. Since your money stays in your own 1xBet account, I tested ₱500 and withdrew fine." },
+      { user: "Paolo G.", city: "QC", text: "Just make sure you use a fresh account with M5CS so you get the 191 ID." },
+      { user: "Lakan", city: "Admin", mod: true, text: "Check your new 191 ID in the field above, then send it straight to @Lakan_Hack_bot." },
+      { user: "Mark D.", city: "Manila", text: "Makes sense. Creating my new account with M5CS now, thanks guys!" },
+      { user: "Bea L.", city: "Makati", text: "Good luck Mark! Don't chase 10x, lock in 2x–2.5x and you're golden." }
     ]
   },
 
@@ -257,26 +376,63 @@ window.GEOS = {
     chatTitle: "شات الأعضاء · مصر",
     chatOnlineText: "أونلاين",
     chatTyping: "يكتب...",
-    chatPlaceholder: "اكتب سؤالك هنا...",
+    chatPlaceholder: "سلّم على الشباب أو اسأل أي سؤال...",
     chatSend: "إرسال",
-    chatQuick: ["الكلام ده بجد؟", "عندي حساب قديم", "السحب فودافون كاش؟"],
+    chatQuick: ["أهلاً يا شباب، أخباركم؟", "الكلام ده بجد؟", "أبدأ إزاي؟"],
     chatMod: "محمد",
-    chatPeer: "كريم م.",
+    chatPeers: [
+      { user: "كريم م.", city: "الإسكندرية" },
+      { user: "يوسف س.", city: "الجيزة" },
+      { user: "مصطفى ط.", city: "المنصورة" }
+    ],
+    chatSpikeReactions: [
+      "حد شاف الـ {x} اللي نزل دلوقتي؟!",
+      "يا سلام {x} صافية جداً",
+      "خرجت على 2.20x قبل الـ {x}، يوم ممتاز النهاردة"
+    ],
     chatReplies: {
-      scam: "مش بتحول لنا أي فلوس، رصيدك في حسابك على 1xBet وبتسحب بنفسك على فودافون كاش أو إنستاباي في 10 دقايق.",
-      account: "الحساب القديم مش بيتربط بالبوت، اعمل حساب جديد بكود EGPGOW عشان تاخد ID يبدأ بـ 191.",
-      deposit: "تقدر تبدأ بـ 300 أو 500 جنيه تجرب بيهم بأمان على إشارات 2x وتستفيد من البونص.",
-      hello: "أهلاً بك! اعمل حساب جديد بكود EGPGOW عشان يطلعلك ID يبدأ بـ 191 وابعته على @Mohamed_Yilmaz_bot.",
+      hello: [
+        "أهلاً يا بطل! كله تمام الحمد لله، لسه قافل 3 جولات كسبانين. أول مرة هنا؟",
+        "منور يا صاحبي! الدنيا ماشية حلو جداً النهاردة على الطيارة."
+      ],
+      helloFollowup: "أهلاً بك معانا، لو محتاج أي مساعدة في التسجيل بكود EGPGOW اسأل هنا.",
+      newbie: [
+        "سهلة جداً: اعمل حساب جديد بنقرة واحدة بكود EGPGOW عشان تاخد ID يبدأ بـ 191، وجرب بـ 300 جنيه على 2x.",
+        "أنا بدأت الأسبوع اللي فات، المهم متطمعش واسحب أول ما تحقق هدفك على فودافون كاش."
+      ],
+      scam: [
+        "مش بتحول لنا أي فلوس، رصيدك في حسابك على 1xBet وبتسحب بنفسك على فودافون كاش أو إنستاباي في 10 دقايق.",
+        "كنت شاكك زيك بالظبط، جربت بـ 300 جنيه وسحبت 1550 فودافون كاش واتأكدت بنفسي."
+      ],
+      scamFollowup: "فعلاً محدش بيطلب منك فلوس ولا باسورد، فلوسك في حسابك بس.",
+      account: [
+        "الحساب القديم مش بيتربط بالبوت، اعمل حساب جديد بكود EGPGOW عشان تاخد ID يبدأ بـ 191.",
+        "عملت حساب جديد في 20 ثانية وطلع 191 واتفتح البوت على طول."
+      ],
+      deposit: [
+        "تقدر تبدأ بـ 300 أو 500 جنيه تجرب بيهم بأمان وتستفيد من البونص.",
+        "البداية بـ 400 جنيه ممتازة عشان تجرب السحب على فودافون كاش."
+      ],
+      game: [
+        "الطيارة (Aviator) النهاردة رايقة جداً على 2x–2.5x.",
+        "أنا بلعب Aviator وMines والاتنين شغالين ممتاز."
+      ],
+      thanks: [
+        "بالتوفيق يا بطل! طمّنا هنا لما تسحب أول مكسب.",
+        "تحت أمرك يا صاحبي، العب بهدوء وبالتوفيق."
+      ],
       fallback: [
-        "اعمل حساب جديد بالرابط الرسمي وكود EGPGOW (ID 191...) وابعته للبوت @Mohamed_Yilmaz_bot.",
-        "جرب الـ ID الجديد في خانة الفحص فوق وهيتفعل معاك في ثواني."
+        "منور! عملت حسابك الجديد بكود EGPGOW ولا لسه بتتفرج على الجولات؟",
+        "اعمل حساب جديد بالرابط الرسمي وكود EGPGOW (ID 191...) وابعته للبوت @Mohamed_Yilmaz_bot."
       ]
     },
     chatMessages: [
-      { user: "أحمد ع.", city: "القاهرة", text: "يا جماعة أنا أول مرة أدخل هنا، الموضوع بجد ولا اشتغالة؟" },
+      { user: "يوسف س.", city: "الجيزة", text: "مساء الخير يا رجالة، أخبار الطيارة النهاردة إيه؟" },
+      { user: "مصطفى ط.", city: "المنصورة", text: "تمام جداً، لسه ساحب 2100 جنيه إنستاباي في 8 دقايق." },
+      { user: "أحمد ع.", city: "القاهرة", text: "أهلاً يا جماعة، أول مرة أدخل هنا، الموضوع بجد ولا اشتغالة؟" },
       { user: "كريم م.", city: "الإسكندرية", text: "كنت شاكك زيك امبارح، جربت بـ 300 جنيه وسحبت 1550 على فودافون كاش." },
-      { user: "يوسف س.", city: "الجيزة", text: "أهم حاجة حساب جديد بكود EGPGOW عشان يبدأ بـ 191." },
-      { user: "محمد", city: "Admin", mod: true, text: "السحب شغال فودافون كاش وإنستاباي 24 ساعة. ابعتوا الـ ID الجديد للبوت مباشرة." }
+      { user: "محمد", city: "Admin", mod: true, text: "السحب شغال فودافون كاش وإنستاباي 24 ساعة. تأكدوا بس إن الحساب جديد بكود EGPGOW (ID 191)." },
+      { user: "أحمد ع.", city: "القاهرة", text: "طيب حلو طالما الفلوس في حسابي، هسجل دلوقتي وأجرب." }
     ]
   },
 
@@ -318,29 +474,66 @@ window.GEOS = {
     botUrl: "https://t.me/Caleb_Hack_bot",
     payTitle: "Paiements",
     payText: "M-Pesa, Orange Money, Airtel Money & Afrimoney.",
-    chatTitle: "Chat communauté · RD Congo",
+    chatTitle: "Chat en direct · RD Congo",
     chatOnlineText: "en ligne",
     chatTyping: "écrit...",
-    chatPlaceholder: "Posez votre question...",
+    chatPlaceholder: "Dites bonjour ou posez une question...",
     chatSend: "Envoyer",
-    chatQuick: ["C'est fiable ?", "Pourquoi ID 191 ?", "Retrait M-Pesa ?"],
+    chatQuick: ["Salut, ça va ?", "C'est fiable ?", "Comment commencer ?"],
     chatMod: "Caleb",
-    chatPeer: "Junior M.",
+    chatPeers: [
+      { user: "Junior M.", city: "Lubumbashi" },
+      { user: "Christian B.", city: "Kinshasa" },
+      { user: "Dieudonné K.", city: "Goma" }
+    ],
+    chatSpikeReactions: [
+      "Quelqu'un a vu ce {x} à l'instant ?!",
+      "Propre ce {x} qui vient de tomber",
+      "Sorti à 2.10x avant ce {x}, bonne session aujourd'hui"
+    ],
     chatReplies: {
-      scam: "Vous ne nous envoyez jamais d'argent. Votre solde reste sur votre propre compte 1xBet et vous retirez directement via M-Pesa ou Orange Money.",
-      account: "Les anciens comptes ne se synchronisent pas. Créez un nouveau compte en 1 clic avec KNB777 pour obtenir un ID 191...",
-      deposit: "Beaucoup commencent avec 5$ à 10$ pour tester les sorties 2.0x en toute tranquillité.",
-      hello: "Bienvenue ! Crée ton compte avec KNB777 ci-dessus pour avoir ton ID 191... et envoie-le à @Caleb_Hack_bot.",
+      hello: [
+        "Salut ! Ça va très bien, je viens de boucler 3 tours gagnants sur Aviator. Première fois ici ?",
+        "Bonsoir frère ! La session est calme et propre aujourd'hui, bienvenue."
+      ],
+      helloFollowup: "Bienvenue ! Si tu veux de l'aide pour l'ID 191 avec KNB777, demande ici.",
+      newbie: [
+        "C'est simple : crée un nouveau compte en 1 clic avec KNB777 (ID 191...), teste avec 5$ et sors vers 2.0x.",
+        "J'ai commencé doucement aussi — ne sois pas gourmand et retire sur M-Pesa dès que tu fais ton objectif."
+      ],
+      scam: [
+        "Vous ne nous envoyez jamais d'argent. Votre solde reste sur votre propre compte 1xBet et vous retirez sur M-Pesa ou Orange Money.",
+        "J'ai douté au début, j'ai testé avec 5$ et retiré 30$ sur M-Pesa en 10 minutes."
+      ],
+      scamFollowup: "Exact, personne ne demande ton argent ni ton mot de passe ici.",
+      account: [
+        "Les anciens comptes ne se synchronisent pas. Crée un nouveau compte avec KNB777 pour obtenir un ID 191...",
+        "J'ai dû créer un compte neuf moi aussi, ça prend 20 secondes."
+      ],
+      deposit: [
+        "Beaucoup commencent avec 5$ à 10$ pour tester tranquillement.",
+        "5$ suffit pour tester tes premiers signaux et voir le retrait M-Pesa."
+      ],
+      game: [
+        "Aviator tourne super bien aujourd'hui sur les sorties 2.0x–2.5x.",
+        "Je joue surtout Aviator et parfois Mines."
+      ],
+      thanks: [
+        "Bon courage frère ! Reviens nous dire quand tu fais ton premier retrait.",
+        "Avec plaisir, reste discipliné sur les sorties."
+      ],
       fallback: [
-        "Crée un nouveau compte avec KNB777 (ID 191...) et envoie ton ID à @Caleb_Hack_bot.",
-        "Vérifie ton ID dans le champ ci-dessus avant de contacter le bot."
+        "Tu as déjà créé ton compte avec KNB777 ou tu regardes encore les tours ?",
+        "Crée ton compte avec KNB777 (ID 191...) et envoie ton ID à @Caleb_Hack_bot."
       ]
     },
     chatMessages: [
-      { user: "Patrick K.", city: "Kinshasa", text: "Première fois ici, ça marche vraiment ou c'est de l'arnaque ?" },
-      { user: "Junior M.", city: "Lubumbashi", text: "J'ai testé avec 5$ et retiré 30$ sur M-Pesa en 10 minutes." },
-      { user: "Christian B.", city: "Kinshasa", text: "Utilise bien KNB777 pour avoir l'ID qui commence par 191." },
-      { user: "Caleb", city: "Admin", mod: true, text: "Testez votre nouvel ID 191 dans le vérificateur ci-dessus puis envoyez au bot." }
+      { user: "Christian B.", city: "Kinshasa", text: "Bonsoir la famille, comment ça se passe aujourd'hui ?" },
+      { user: "Junior M.", city: "Lubumbashi", text: "Très bien ! Je viens de retirer 34$ sur M-Pesa sans souci." },
+      { user: "Patrick K.", city: "Kinshasa", text: "Salut, première fois ici, ça marche vraiment ou c'est de l'arnaque ?" },
+      { user: "Dieudonné K.", city: "Goma", text: "Frère ton argent reste sur ton propre compte 1xBet, teste avec 5$ pour voir toi-même." },
+      { user: "Caleb", city: "Admin", mod: true, text: "Utilisez bien KNB777 pour recevoir un ID 191... compatible avec le bot." },
+      { user: "Patrick K.", city: "Kinshasa", text: "Ok merci l'équipe, je crée mon compte maintenant." }
     ]
   },
 
@@ -382,29 +575,66 @@ window.GEOS = {
     botUrl: "https://t.me/Jeffrey_Kraken_AI_bot",
     payTitle: "Paiements",
     payText: "Orange Money, Wave, MTN MoMo et Moov Money.",
-    chatTitle: "Chat communauté · Afrique FR",
+    chatTitle: "Chat en direct · Afrique FR",
     chatOnlineText: "en ligne",
     chatTyping: "écrit...",
-    chatPlaceholder: "Posez votre question...",
+    chatPlaceholder: "Dites bonjour ou posez une question...",
     chatSend: "Envoyer",
-    chatQuick: ["C'est sérieux ?", "Pourquoi ID 191 ?", "Retrait Wave/OM ?"],
+    chatQuick: ["Salut, ça va ?", "C'est sérieux ?", "Comment débuter ?"],
     chatMod: "Jeffrey",
-    chatPeer: "Mamadou D.",
+    chatPeers: [
+      { user: "Mamadou D.", city: "Dakar" },
+      { user: "Serge N.", city: "Douala" },
+      { user: "Ibrahim T.", city: "Abidjan" }
+    ],
+    chatSpikeReactions: [
+      "Qui a vu ce {x} qui vient de passer ?!",
+      "Magnifique ce {x} à l'instant",
+      "J'ai pris 2.25x juste avant ce {x}, propre"
+    ],
     chatReplies: {
-      scam: "Ton argent reste 100% sur ton propre compte BetAndYou et tu retires directement sur Wave, Orange Money ou MTN MoMo.",
-      account: "Seuls les nouveaux comptes créés avec XXOR reçoivent un ID 191... compatible avec le bot.",
-      deposit: "Tu peux démarrer avec 5 000 à 10 000 XOF pour tester les premiers signaux sans risque.",
-      hello: "Bienvenue ! Inscris-toi en 1 clic avec XXOR pour avoir ton ID 191... puis envoie-le sur @Jeffrey_Kraken_AI_bot.",
+      hello: [
+        "Salut la famille ! Ça va super, je viens de valider ma session du soir. Première fois ici ?",
+        "Bonsoir ! Les tours sont bien stables aujourd'hui, bienvenue dans le chat."
+      ],
+      helloFollowup: "Bienvenue ! Si tu as besoin d'aide pour l'inscription XXOR, on est là.",
+      newbie: [
+        "Pour commencer : inscris-toi en 1 clic avec XXOR (ID 191...), teste avec 5 000 XOF et vise 2.0x.",
+        "Reste calme, fais 4 bonnes sorties et retire sur Wave ou Orange Money."
+      ],
+      scam: [
+        "Ton argent reste 100% sur ton propre compte BetAndYou et tu retires directement sur Wave, Orange Money ou MTN MoMo.",
+        "J'ai testé avec 5 000 XOF hier et retiré 28 000 XOF sur Wave en quelques minutes."
+      ],
+      scamFollowup: "Exact, personne ne te demande d'argent ici.",
+      account: [
+        "Seuls les nouveaux comptes créés avec XXOR reçoivent un ID 191... compatible avec le bot.",
+        "Crée un nouveau compte en 1 clic avec XXOR, ça prend 20 secondes."
+      ],
+      deposit: [
+        "Tu peux démarrer avec 5 000 à 10 000 XOF pour tester les premiers signaux sans risque.",
+        "5 000 XOF suffit largement pour tester et retirer tes premiers gains."
+      ],
+      game: [
+        "Aviator est très régulier aujourd'hui autour de 2.0x–2.5x.",
+        "J'alterne entre Aviator et Mines selon le rythme."
+      ],
+      thanks: [
+        "Bonne chance frère ! Viens partager ton retour après ta première session.",
+        "Avec plaisir, reste discipliné sur les sorties."
+      ],
       fallback: [
-        "Inscris-toi avec XXOR (ID 191...) et envoie ton ID à @Jeffrey_Kraken_AI_bot.",
-        "Utilise le vérificateur d'ID juste au-dessus pour confirmer ton compte."
+        "Tu as déjà créé ton compte BetAndYou avec XXOR ou tu observes encore ?",
+        "Inscris-toi avec XXOR (ID 191...) et envoie ton ID à @Jeffrey_Kraken_AI_bot."
       ]
     },
     chatMessages: [
-      { user: "Koffi A.", city: "Abidjan", text: "Bonsoir, je viens d'arriver, est-ce que c'est du sérieux ?" },
-      { user: "Mamadou D.", city: "Dakar", text: "Oui frère, testé avec 5 000 XOF hier et retiré 28 000 XOF sur Wave." },
-      { user: "Serge N.", city: "Douala", text: "Respecte bien les sorties 2.0x–2.5x et ça passe propre." },
-      { user: "Jeffrey", city: "Admin", mod: true, text: "N'oubliez pas le code XXOR pour recevoir un ID 191... compatible." }
+      { user: "Serge N.", city: "Douala", text: "Bonsoir tout le monde, comment se passe la session ?" },
+      { user: "Mamadou D.", city: "Dakar", text: "Super bien, j'ai retiré 32 000 XOF sur Wave il y a 15 minutes." },
+      { user: "Koffi A.", city: "Abidjan", text: "Salut, je viens d'arriver, est-ce que c'est du sérieux ?" },
+      { user: "Ibrahim T.", city: "Abidjan", text: "Oui frère, ton solde reste sur ton propre compte BetAndYou. Teste petit avec 5 000 XOF." },
+      { user: "Jeffrey", city: "Admin", mod: true, text: "Utilisez bien XXOR à l'inscription pour recevoir un ID 191... compatible." },
+      { user: "Koffi A.", city: "Abidjan", text: "Merci l'équipe, je m'inscris maintenant avec XXOR." }
     ]
   },
 
@@ -446,29 +676,66 @@ window.GEOS = {
     botUrl: "https://t.me/Jeffrey_Kraken_bot",
     payTitle: "Payments",
     payText: "MTN MoMo, Airtel Money, OPay, PalmPay & local banks.",
-    chatTitle: "Community chat · Africa",
+    chatTitle: "Live chat · Africa",
     chatOnlineText: "online",
     chatTyping: "typing...",
-    chatPlaceholder: "Ask a question...",
+    chatPlaceholder: "Say hi or ask anything...",
     chatSend: "Send",
-    chatQuick: ["Is this real?", "Why 191 ID?", "How to withdraw?"],
+    chatQuick: ["Hey guys, how's it going?", "Is this real?", "How do I start?"],
     chatMod: "Jeffrey",
-    chatPeer: "Chinedu E.",
+    chatPeers: [
+      { user: "Chinedu E.", city: "Lagos" },
+      { user: "Bwalya M.", city: "Lusaka" },
+      { user: "Kojo A.", city: "Accra" }
+    ],
+    chatSpikeReactions: [
+      "Who just caught that {x}?!",
+      "Clean {x} just dropped on the tape",
+      "Locked 2.20x right before that {x}, smooth session"
+    ],
     chatReplies: {
-      scam: "You never pay us anything. Your funds stay inside your own BetAndYou account and withdraw directly to MoMo, OPay or bank.",
-      account: "Only fresh accounts registered with XXOR receive a 191... ID that syncs with the predictor server.",
-      deposit: "Most players start with $10–$20 equivalent in local currency to test the 2x exits safely.",
-      hello: "Welcome! Register a fresh 1-Click account with XXOR to get your 191... ID, then send it to @Jeffrey_Kraken_bot.",
+      hello: [
+        "Hey! All good here, just wrapped up 3 solid Aviator rounds. First time here?",
+        "Welcome bro! Rounds are looking clean today. Already registered or just checking it out?"
+      ],
+      helloFollowup: "Welcome! Ask anytime if you need help with your 191 ID.",
+      newbie: [
+        "Easy to start: register 1-Click with XXOR so you get a 191... ID, start small ($10–$15 equivalent), and exit around 2.0x.",
+        "I was new last week too — take steady 2x wins and withdraw to MoMo or OPay."
+      ],
+      scam: [
+        "You never pay us anything. Your funds stay inside your own BetAndYou account and withdraw straight to MoMo, OPay or bank.",
+        "I doubted it at first too, tested small on Monday and withdrew straight to OPay in 10 mins."
+      ],
+      scamFollowup: "Facts — nobody asks for money or passwords here, your funds stay in your own account.",
+      account: [
+        "Only fresh accounts registered with XXOR receive a 191... ID that syncs with the predictor server.",
+        "Creating a fresh 1-Click account takes 20 seconds and unlocks the bot immediately."
+      ],
+      deposit: [
+        "Most players start with $10–$20 equivalent in local currency to test safely.",
+        "Start small, confirm your first withdrawal, then scale comfortably."
+      ],
+      game: [
+        "Aviator is very steady right now around 2.0x–2.5x. Mines is also solid.",
+        "I mostly play Aviator because the rounds are fast."
+      ],
+      thanks: [
+        "Good luck bro! Let us know once you hit your first cashout.",
+        "Anytime! Stay disciplined and lock profits early."
+      ],
       fallback: [
-        "Create a fresh account with XXOR (191... ID) and send it to @Jeffrey_Kraken_bot.",
-        "Check your new ID in the verifier above — once green, the bot unlocks immediately."
+        "Have you created your fresh 191... account with XXOR yet or still watching the live tape?",
+        "Register with XXOR (191... ID) and send it to @Jeffrey_Kraken_bot."
       ]
     },
     chatMessages: [
-      { user: "Kwame O.", city: "Accra", text: "First time here, is this predictor real or just hype?" },
-      { user: "Chinedu E.", city: "Lagos", text: "Doubted it too at first. Tested small on Monday and withdrew straight to OPay in 10 mins." },
-      { user: "Bwalya M.", city: "Lusaka", text: "The 191 ID rule is real — once I registered fresh with XXOR, the bot activated right away." },
-      { user: "Jeffrey", city: "Admin", mod: true, text: "Verify your 191 ID above before messaging the bot. Keep exits disciplined around 2x." }
+      { user: "Kojo A.", city: "Accra", text: "Evening everyone, how are the rounds today?" },
+      { user: "Chinedu E.", city: "Lagos", text: "Clean session! Just withdrew to OPay in under 10 mins." },
+      { user: "Kwame O.", city: "Accra", text: "Hey guys, first time here. Is this predictor real or just hype?" },
+      { user: "Bwalya M.", city: "Lusaka", text: "Bro your balance stays in your own BetAndYou account. Just make sure you get the 191 ID with XXOR." },
+      { user: "Jeffrey", city: "Admin", mod: true, text: "Verify your 191 ID above before messaging the bot. Keep exits disciplined around 2x." },
+      { user: "Kwame O.", city: "Accra", text: "Makes sense, registering now with XXOR. Thanks guys!" }
     ]
   }
 };
