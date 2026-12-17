@@ -3,333 +3,278 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <meta name="theme-color" content="#080d18" />
-  <title>Kraken AI — Official Predictor Terminal</title>
+  <meta name="theme-color" content="#09090b" />
+  <title>Kraken — Access Terminal</title>
   <style>
     :root {
-      --bg: #070b14;
-      --bg-glow: #162344;
-      --card: rgba(15, 22, 38, 0.94);
-      --border: rgba(148, 169, 214, 0.16);
-      --accent: #7c5cff;
-      --accent-2: #00d98b;
-      --accent-soft: rgba(124, 92, 255, 0.16);
-      --text: #f4f7ff;
-      --muted: #93a4c7;
-      --radius: 16px;
+      --bg: #09090b;
+      --surface: #111113;
+      --surface-2: #18181b;
+      --border: #232329;
+      --border-strong: #32323a;
+      --text: #fafafa;
+      --text-2: #a1a1aa;
+      --text-3: #71717a;
+      --accent: #6366f1;
+      --green: #22c55e;
+      --red: #ef4444;
+      --radius: 12px;
     }
 
-    body[data-theme="1win"] {
-      --bg-glow: #1f1a4d;
-      --accent: #7c5cff;
-      --accent-2: #00d98b;
-      --accent-soft: rgba(124, 92, 255, 0.18);
-    }
-
-    body[data-theme="1xbet"] {
-      --bg-glow: #0d2b52;
-      --accent: #1a8cff;
-      --accent-2: #00e096;
-      --accent-soft: rgba(26, 140, 255, 0.18);
-    }
-
-    body[data-theme="betandyou"] {
-      --bg-glow: #1b2f28;
-      --accent: #f5b301;
-      --accent-2: #00d98b;
-      --accent-soft: rgba(245, 179, 1, 0.16);
-    }
+    body[data-theme="1win"] { --accent: #6366f1; }
+    body[data-theme="1xbet"] { --accent: #3b82f6; }
+    body[data-theme="betandyou"] { --accent: #eab308; }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at 50% -10%, var(--bg-glow), var(--bg) 50%);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding: 14px 14px 40px;
+      padding: 16px 14px 40px;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .wrap { max-width: 520px; margin: 0 auto; }
+    .wrap { max-width: 480px; margin: 0 auto; }
     .hidden { display: none !important; }
     .rtl { direction: rtl; text-align: right; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
 
-    .topbar {
+    /* Top header */
+    .header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-weight: 900;
       font-size: 13px;
-      letter-spacing: 0.6px;
-      color: #e4ecff;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
     }
 
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
+    .brand-mark {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dot-live {
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: var(--accent-2);
-      box-shadow: 0 0 0 0 rgba(0, 217, 139, 0.7);
-      animation: pulse 1.8s infinite;
+      background: var(--green);
       flex-shrink: 0;
     }
 
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(0, 217, 139, 0.7); }
-      70% { box-shadow: 0 0 0 8px rgba(0, 217, 139, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(0, 217, 139, 0); }
-    }
-
-    .switch-btn {
-      background: var(--card);
+    .ghost-pill {
+      background: transparent;
       border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 6px 12px;
+      color: var(--text-2);
+      border-radius: 6px;
+      padding: 5px 10px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 500;
       cursor: pointer;
     }
 
-    /* Node Bar */
-    .node-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      background: rgba(11, 18, 34, 0.9);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 8px 11px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px;
-      color: #b7c8eb;
-      margin-bottom: 12px;
-    }
+    .ghost-pill:hover { border-color: var(--border-strong); color: var(--text); }
 
-    .node-item { display: inline-flex; align-items: center; gap: 5px; }
-    .node-ok { color: var(--accent-2); font-weight: 700; }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .section-label {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      color: var(--muted);
-      text-transform: uppercase;
-      margin-bottom: 9px;
+    /* Telemetry strip */
+    .telemetry {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-    }
-
-    /* Live Aviator Tape */
-    .tape-wrap {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-      direction: ltr;
-    }
-
-    .tape-wrap::-webkit-scrollbar { display: none; }
-
-    .mult-pill {
-      font-family: ui-monospace, monospace;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
-      flex-shrink: 0;
-      animation: popIn 0.25s ease;
-    }
-
-    @keyframes popIn { from { opacity: 0; transform: scale(0.86); } to { opacity: 1; transform: scale(1); } }
-
-    .m-blue { background: rgba(52, 180, 255, 0.16); color: #67c8ff; border: 1px solid rgba(52, 180, 255, 0.4); }
-    .m-purple { background: rgba(164, 92, 255, 0.2); color: #cfa2ff; border: 1px solid rgba(164, 92, 255, 0.48); }
-    .m-pink { background: rgba(255, 66, 161, 0.22); color: #ff8bc8; border: 1px solid rgba(255, 66, 161, 0.55); }
-
-    /* Hero Signal Box */
-    .signal-box {
-      background: linear-gradient(145deg, rgba(16, 26, 48, 0.96), rgba(9, 14, 27, 0.98));
-      border: 1px solid var(--accent);
-      border-radius: var(--radius);
-      padding: 15px 14px;
+      font-size: 11px;
+      color: var(--text-3);
       margin-bottom: 12px;
-      text-align: center;
+      padding: 0 2px;
     }
 
-    .badge {
-      display: inline-flex;
+    .tel-left { display: inline-flex; align-items: center; gap: 6px; color: var(--text-2); }
+    .tel-right { display: inline-flex; align-items: center; gap: 10px; }
+
+    /* Card */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .panel-head {
+      display: flex;
       align-items: center;
-      gap: 6px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent);
-      color: #eef3ff;
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 9px;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-3);
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
     }
 
-    .timer-row {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px 11px;
+    /* Aviator tape */
+    .tape {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      direction: ltr;
+    }
+    .tape::-webkit-scrollbar { display: none; }
+
+    .m-chip {
       font-size: 11.5px;
-      color: #d6e3ff;
-      margin-bottom: 8px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .m-low { color: #71717a; }
+    .m-mid { color: #93c5fd; border-color: rgba(59, 130, 246, 0.25); }
+    .m-high { color: #c4b5fd; border-color: rgba(139, 92, 246, 0.35); }
+
+    /* Signal block */
+    .signal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
-    .timer-val { font-family: ui-monospace, monospace; font-weight: 900; color: var(--accent-2); font-size: 12.5px; }
+    .signal-left { display: flex; flex-direction: column; gap: 4px; }
+    .signal-tag { font-size: 11px; color: var(--text-3); font-weight: 500; }
 
-    .blur-val-wrap {
+    .signal-blur-wrap {
       position: relative;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      margin: 4px 0 6px;
+      gap: 8px;
     }
 
-    .blur-mult {
-      font-family: ui-monospace, monospace;
-      font-size: 38px;
-      font-weight: 900;
-      letter-spacing: 2px;
-      color: var(--accent-2);
-      filter: blur(8px);
+    .signal-num {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      filter: blur(7px);
       user-select: none;
     }
 
-    .lock-pill {
+    .lock-tag {
       position: absolute;
-      background: rgba(9, 14, 27, 0.92);
-      border: 1px solid var(--accent);
-      color: #fff;
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
+      left: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text-2);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 6px;
       white-space: nowrap;
     }
+    .rtl .lock-tag { left: auto; right: 0; }
 
-    .conf-line { font-size: 12px; color: var(--muted); }
-    .conf-line b { color: var(--accent-2); }
+    .timer-box {
+      text-align: right;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 11px;
+    }
+    .rtl .timer-box { text-align: left; }
+    .timer-label { font-size: 10.5px; color: var(--text-3); margin-bottom: 2px; }
+    .timer-val { font-size: 15px; font-weight: 600; color: var(--text); }
 
-    /* Promo + Steps + CTA Card */
-    .promo-row {
+    /* Promo & Actions */
+    .promo-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: rgba(8, 14, 28, 0.92);
-      border: 1.5px dashed var(--accent);
-      border-radius: 12px;
-      padding: 11px 13px;
-      margin-bottom: 10px;
-    }
-
-    .promo-label { font-size: 11px; color: var(--muted); margin-bottom: 1px; }
-    .promo-code {
-      font-family: ui-monospace, monospace;
-      font-size: 21px;
-      font-weight: 900;
-      letter-spacing: 1.6px;
-      color: var(--accent-2);
-    }
-
-    .promo-actions { display: flex; gap: 6px; }
-
-    .btn-sm {
-      background: var(--accent);
-      color: #fff;
-      border: 0;
-      border-radius: 9px;
-      padding: 8px 12px;
-      font-weight: 800;
-      font-size: 12px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    body[data-theme="betandyou"] .btn-sm { color: #101521; }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.06);
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      color: #dbe6ff;
-      border-radius: 9px;
-      padding: 8px 10px;
-      font-weight: 700;
-      font-size: 11.5px;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .promo-k { font-size: 11px; color: var(--text-3); margin-bottom: 2px; }
+    .promo-v { font-size: 18px; font-weight: 700; letter-spacing: 0.08em; color: var(--text); }
+    .promo-btns { display: flex; gap: 6px; }
+
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 500;
       cursor: pointer;
       white-space: nowrap;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .btn:hover { background: #1f1f24; border-color: #42424d; }
+
+    .promo-ok {
+      font-size: 12px;
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.25);
+      border-radius: 7px;
+      padding: 7px 10px;
+      margin-bottom: 12px;
     }
 
-    .promo-verified {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--accent-2);
-      background: rgba(0, 217, 139, 0.1);
-      border: 1px solid rgba(0, 217, 139, 0.35);
-      border-radius: 8px;
-      padding: 6px 10px;
-      margin-bottom: 10px;
-    }
-
-    .steps-compact { margin-bottom: 12px; }
-    .step-line {
+    .steps { margin-bottom: 14px; }
+    .step {
       display: flex;
-      align-items: flex-start;
-      gap: 9px;
+      gap: 10px;
       font-size: 13px;
-      color: #c8d6f2;
-      line-height: 1.4;
-      margin-bottom: 7px;
+      line-height: 1.45;
+      color: var(--text-2);
+      margin-bottom: 8px;
     }
-    .step-line:last-child { margin-bottom: 0; }
-    .step-num {
-      min-width: 21px;
-      height: 21px;
-      border-radius: 6px;
-      background: var(--accent);
-      color: #fff;
-      font-size: 11.5px;
-      font-weight: 900;
+    .step:last-child { margin-bottom: 0; }
+    .step-idx {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 600;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       margin-top: 1px;
     }
-    body[data-theme="betandyou"] .step-num { color: #101521; }
+    .step strong { color: var(--text); font-weight: 600; }
 
     .cta {
       display: flex;
@@ -337,150 +282,165 @@
       justify-content: center;
       gap: 8px;
       width: 100%;
-      text-align: center;
       text-decoration: none;
-      font-weight: 800;
-      font-size: 15px;
-      padding: 13px 16px;
-      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 14px;
+      border-radius: 8px;
       margin-bottom: 8px;
-      border: 0;
+      border: 1px solid transparent;
       cursor: pointer;
+      transition: opacity 0.12s ease, background 0.12s ease;
     }
     .cta:last-child { margin-bottom: 0; }
-    .cta-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28); }
-    body[data-theme="betandyou"] .cta-primary { color: #0b101d; }
-    .cta-secondary { background: rgba(25, 36, 61, 0.92); border: 1px solid var(--border); color: #e8f0ff; }
+    .cta-primary { background: #fafafa; color: #09090b; }
+    .cta-primary:hover { opacity: 0.92; }
+    .cta-secondary { background: var(--surface-2); border-color: var(--border-strong); color: var(--text); }
+    .cta-secondary:hover { background: #202026; }
 
-    .pay-note {
+    .pay-line {
       font-size: 11.5px;
-      color: var(--muted);
-      text-align: center;
-      margin-top: 9px;
+      color: var(--text-3);
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
     }
+    .pay-line b { color: var(--text-2); font-weight: 500; }
 
-    /* ID Checker */
-    .id-row { display: flex; gap: 8px; }
+    /* Inputs */
+    .row { display: flex; gap: 7px; }
     .input {
       flex: 1;
       min-width: 0;
-      background: #080e1c;
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 7px;
       padding: 9px 11px;
-      color: #fff;
-      font-size: 13.5px;
+      color: var(--text);
+      font-size: 13px;
       outline: none;
     }
-    .input:focus { border-color: var(--accent); }
+    .input:focus { border-color: var(--border-strong); }
+    .input::placeholder { color: var(--text-3); }
 
-    .id-result {
+    .status-msg {
       font-size: 12.5px;
       line-height: 1.45;
       padding: 8px 10px;
-      border-radius: 9px;
+      border-radius: 7px;
       margin-top: 8px;
       display: none;
     }
-    .id-result.ok { display: block; background: rgba(0, 217, 139, 0.12); border: 1px solid rgba(0, 217, 139, 0.45); color: #8affcf; }
-    .id-result.err { display: block; background: rgba(255, 92, 122, 0.12); border: 1px solid rgba(255, 92, 122, 0.45); color: #ff9cb0; }
+    .status-msg.ok { display: block; background: rgba(34, 197, 94, 0.08); border: 1px solid rgba(34, 197, 94, 0.25); color: #86efac; }
+    .status-msg.err { display: block; background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.25); color: #fca5a5; }
 
-    /* Live Chat */
-    .chat-box {
-      background: #080d19;
+    /* Live chat */
+    .chat-list {
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 9px;
-      height: 220px;
+      border-radius: 8px;
+      padding: 10px;
+      height: 225px;
       overflow-y: auto;
-      margin-bottom: 8px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
+      margin-bottom: 8px;
     }
 
-    .chat-msg {
-      background: rgba(20, 30, 52, 0.85);
-      border: 1px solid rgba(148, 169, 214, 0.12);
-      border-radius: 10px;
-      padding: 7px 9px;
+    .msg {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
       font-size: 12.5px;
-      line-height: 1.4;
-      animation: popIn 0.25s ease;
+      line-height: 1.45;
+      color: #d4d4d8;
     }
-    .chat-msg.mod { background: rgba(0, 217, 139, 0.1); border-color: rgba(0, 217, 139, 0.35); }
-    .chat-msg.me { background: rgba(124, 92, 255, 0.16); border-color: rgba(124, 92, 255, 0.45); }
+    .msg.mod { border-color: rgba(34, 197, 94, 0.28); background: rgba(34, 197, 94, 0.04); }
+    .msg.me { border-color: var(--border-strong); background: var(--surface-2); color: var(--text); }
 
-    .chat-meta {
+    .msg-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 10.5px;
-      margin-bottom: 2px;
-      color: var(--muted);
+      font-size: 11px;
+      color: var(--text-3);
+      margin-bottom: 3px;
     }
-    .chat-author { font-weight: 800; color: #dbe7ff; }
-    .chat-author.mod { color: var(--accent-2); }
-    .chat-typing { font-size: 11px; color: var(--accent-2); min-height: 16px; margin-bottom: 5px; font-style: italic; }
+    .msg-name { font-weight: 600; color: var(--text); }
+    .msg-name.mod { color: #86efac; }
 
-    /* Preview & Restricted */
-    .geo-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
-    .geo-card {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      background: var(--card); border: 1px solid var(--border); border-radius: 13px;
-      padding: 12px 14px; cursor: pointer; text-align: left; width: 100%; color: var(--text);
+    .typing { font-size: 11px; color: var(--text-3); min-height: 16px; margin-bottom: 6px; }
+
+    .quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
     }
-    .geo-left { display: flex; align-items: center; gap: 11px; }
-    .geo-flag { font-size: 24px; width: 30px; text-align: center; }
-    .geo-name { font-size: 14.5px; font-weight: 800; }
-    .geo-meta { font-size: 11.5px; color: var(--muted); }
-    .offer-pill { font-size: 10.5px; font-weight: 800; padding: 4px 9px; border-radius: 999px; }
-    .pill-1win { background: rgba(124, 92, 255, 0.2); color: #cbbdff; border: 1px solid rgba(124, 92, 255, 0.45); }
-    .pill-1xbet { background: rgba(26, 140, 255, 0.2); color: #9fd0ff; border: 1px solid rgba(26, 140, 255, 0.45); }
-    .pill-betandyou { background: rgba(245, 179, 1, 0.18); color: #ffe08a; border: 1px solid rgba(245, 179, 1, 0.45); }
 
-    .center-box { text-align: center; padding: 34px 18px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); }
-    .spinner { width: 30px; height: 30px; border: 3px solid rgba(255, 255, 255, 0.14); border-top-color: var(--accent-2); border-radius: 50%; margin: 0 auto 12px; animation: spin 0.8s linear infinite; }
+    .quick-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: border-color 0.12s ease, color 0.12s ease;
+    }
+    .quick-chip:hover { border-color: var(--border-strong); color: var(--text); }
+
+    /* Preview / Restricted */
+    .geo-list { display: flex; flex-direction: column; gap: 7px; }
+    .geo-row {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 9px;
+      padding: 11px 13px; cursor: pointer; width: 100%; text-align: left; color: var(--text);
+    }
+    .geo-row:hover { border-color: var(--border-strong); }
+    .geo-code { font-size: 11px; font-weight: 600; color: var(--text-3); background: var(--surface-2); border: 1px solid var(--border); padding: 3px 7px; border-radius: 5px; }
+
+    .center-card { text-align: center; padding: 36px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+    .spin { width: 22px; height: 22px; border: 2px solid var(--border-strong); border-top-color: var(--text); border-radius: 50%; margin: 0 auto 12px; animation: spin 0.7s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    .footer { text-align: center; color: #67789c; font-size: 11px; margin-top: 16px; }
+    .foot { text-align: center; font-size: 11px; color: var(--text-3); margin-top: 16px; }
   </style>
 </head>
 <body data-theme="1win">
   <div class="wrap">
-    <div class="topbar">
+    <header class="header">
       <div class="brand">
-        <span class="pulse-dot"></span>
-        <span>KRAKEN AI · OFFICIAL</span>
+        <span class="brand-mark"><span class="dot-live"></span></span>
+        <span>Kraken Access</span>
       </div>
-      <button id="previewBackBtn" class="switch-btn hidden" onclick="showPreviewHome()">← All GEOs (Preview)</button>
-    </div>
+      <button id="previewBackBtn" class="ghost-pill hidden" onclick="showPreviewHome()">All GEOs</button>
+    </header>
 
-    <section id="loadingView" class="center-box hidden">
-      <div class="spinner"></div>
-      <div style="font-weight:700;margin-bottom:5px;">Verifying your region...</div>
-      <div style="font-size:12.5px;color:var(--muted);">Connecting to local partner node</div>
+    <section id="loadingView" class="center-card hidden">
+      <div class="spin"></div>
+      <div style="font-size:13.5px;font-weight:500;margin-bottom:4px;">Verifying region</div>
+      <div style="font-size:12px;color:var(--text-3);">Connecting to local partner node</div>
     </section>
 
-    <section id="restrictedView" class="center-box hidden">
-      <div style="font-size:36px;margin-bottom:8px;">🌍</div>
-      <h1 style="font-size:20px;margin-bottom:8px;">Region Not Supported</h1>
-      <p style="font-size:13.5px;color:var(--muted);line-height:1.5;margin-bottom:15px;">
-        Registration links are region-locked. Disable VPN and refresh, or open the official link from your Telegram channel.
+    <section id="restrictedView" class="center-card hidden">
+      <div style="font-size:16px;font-weight:600;margin-bottom:8px;">Region unavailable</div>
+      <p style="font-size:13px;color:var(--text-2);line-height:1.5;margin-bottom:16px;">
+        Access is locked per region. Disable VPN and refresh, or open the link directly from your Telegram channel.
       </p>
-      <button class="cta cta-secondary" onclick="window.location.reload()">🔄 Retry Verification</button>
+      <button class="cta cta-secondary" onclick="window.location.reload()">Retry</button>
     </section>
 
     <section id="previewView" class="hidden">
-      <span class="badge">🔒 ADMIN PREVIEW MODE</span>
-      <h1 style="font-size:21px;margin-bottom:6px;">All 7 Locked GEO Terminals</h1>
-      <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Hidden from regular leads. Use direct <code>?geo=...</code> links in each channel.</p>
-      <div id="geoGrid" class="geo-grid"></div>
+      <div class="panel-head" style="margin-bottom:10px;"><span>Internal Preview · 7 Locked Regions</span></div>
+      <div id="geoGrid" class="geo-list"></div>
     </section>
 
     <section id="guideView" class="hidden"></section>
 
-    <div class="footer">Kraken AI Partner Terminal · Region-Locked Access</div>
+    <footer class="foot">Region-locked partner access</footer>
   </div>
 
   <script src="./geos-data.js"></script>
@@ -489,14 +449,15 @@
     const isAdminPreview = params.get("preview") === "all";
     let activeTimers = [];
     let currentGeo = null;
+    let fallbackIdx = 0;
 
-    function clearAllTimers() {
+    function clearTimers() {
       activeTimers.forEach((id) => clearInterval(id));
       activeTimers = [];
     }
 
     function hideAll() {
-      clearAllTimers();
+      clearTimers();
       ["loadingView", "restrictedView", "previewView", "guideView"].forEach((id) => {
         document.getElementById(id).classList.add("hidden");
       });
@@ -514,22 +475,23 @@
 
     function randomMult() {
       const r = Math.random();
-      if (r < 0.46) return (1.05 + Math.random() * 0.92).toFixed(2);
-      if (r < 0.87) return (2.01 + Math.random() * 6.8).toFixed(2);
-      return (10.1 + Math.random() * 24).toFixed(2);
+      if (r < 0.48) return (1.05 + Math.random() * 0.92).toFixed(2);
+      if (r < 0.88) return (2.01 + Math.random() * 6.5).toFixed(2);
+      return (10.1 + Math.random() * 22).toFixed(2);
     }
 
     function multClass(v) {
       const n = parseFloat(v);
-      if (n >= 10) return "m-pink";
-      if (n >= 2) return "m-purple";
-      return "m-blue";
+      if (n >= 10) return "m-high";
+      if (n >= 2) return "m-mid";
+      return "m-low";
     }
 
     function openLockedGeo(code, allowPreviewBack = false) {
       const g = window.GEOS[code];
       if (!g) return showRestricted();
       currentGeo = g;
+      fallbackIdx = 0;
 
       hideAll();
       document.body.setAttribute("data-theme", g.theme);
@@ -539,84 +501,94 @@
       const guide = document.getElementById("guideView");
       guide.className = g.rtl ? "rtl" : "";
       guide.innerHTML = `
-        <!-- 1. Node Status + Live Aviator Tape -->
-        <div class="node-bar">
-          <span class="node-item"><span class="pulse-dot"></span> ${g.nodeName}</span>
-          <span class="node-item">Ping: <span class="node-ok" id="nodePing">31ms</span></span>
-          <span class="node-item">Online: <span class="node-ok" id="nodeOnline">${g.onlineBase}</span></span>
+        <div class="telemetry mono">
+          <span class="tel-left"><span class="dot-live"></span> ${g.nodeName}</span>
+          <span class="tel-right">
+            <span id="nodePing">29ms</span>
+            <span id="nodeOnline">${g.onlineBase} online</span>
+          </span>
         </div>
 
-        <div class="card" style="padding:11px 13px;">
-          <div class="section-label" style="margin-bottom:7px;">
-            <span>✈️ ${g.tapeTitle}</span>
-            <span style="color:var(--accent-2);">● LIVE</span>
+        <div class="panel">
+          <div class="panel-head">
+            <span>${g.tapeTitle}</span>
+            <span class="mono" style="color:var(--green);">LIVE</span>
           </div>
-          <div id="aviatorTape" class="tape-wrap"></div>
+          <div id="aviatorTape" class="tape mono"></div>
         </div>
 
-        <!-- 2. Hero Blurred Signal + Countdown -->
-        <div class="signal-box">
-          <span class="badge">${g.flag} ${g.badge}</span><br/>
-          <div class="timer-row">
-            <span>⏱ ${g.nextWindowLabel}</span>
-            <span id="windowTimer" class="timer-val">00:38</span>
+        <div class="panel">
+          <div class="signal-row">
+            <div class="signal-left">
+              <span class="signal-tag">${g.badge}</span>
+              <div class="signal-blur-wrap">
+                <span id="blurMult" class="signal-num mono">3.42x</span>
+                <span class="lock-tag">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  ${g.blurBadge}
+                </span>
+              </div>
+            </div>
+            <div class="timer-box">
+              <div class="timer-label">${g.nextWindowLabel}</div>
+              <div id="windowTimer" class="timer-val mono">00:38</div>
+            </div>
           </div>
-          <div class="blur-val-wrap">
-            <span id="blurMult" class="blur-mult">3.84x</span>
-            <span class="lock-pill">🔒 ${g.blurBadge}</span>
-          </div>
-          <div class="conf-line">AI Confidence: <b id="confPct">92.4%</b></div>
         </div>
 
-        <!-- 3. Promo + 3 Compact Steps + 2 Main CTAs -->
-        <div class="card">
-          <div class="promo-row">
+        <div class="panel">
+          <div class="promo-strip">
             <div>
-              <div class="promo-label">${g.promoLabel}</div>
-              <div class="promo-code">${g.promo}</div>
+              <div class="promo-k">${g.promoLabel}</div>
+              <div class="promo-v mono">${g.promo}</div>
             </div>
-            <div class="promo-actions">
-              <button class="btn-sm" onclick="copyPromo(this, '${g.promo}', '${g.copiedLabel}', '${g.copyLabel}')">${g.copyLabel}</button>
-              <button class="btn-ghost" id="verifyPromoBtn" onclick="verifyPromo()">${g.promoStatusIdle}</button>
+            <div class="promo-btns">
+              <button class="btn" onclick="copyPromo(this, '${g.promo}', '${g.copiedLabel}', '${g.copyLabel}')">${g.copyLabel}</button>
+              <button class="btn" id="verifyPromoBtn" onclick="verifyPromo()">${g.promoStatusIdle}</button>
             </div>
           </div>
-          <div id="promoStatusBox" class="promo-verified hidden"></div>
+          <div id="promoStatusBox" class="promo-ok hidden"></div>
 
-          <div class="steps-compact">
+          <div class="steps">
             ${g.steps.map((s, idx) => `
-              <div class="step-line">
-                <span class="step-num">${idx + 1}</span>
-                <span><b>${s.title}</b> — ${s.text}</span>
+              <div class="step">
+                <span class="step-idx mono">${idx + 1}</span>
+                <span><strong>${s.title}</strong> — ${s.text}</span>
               </div>
             `).join("")}
           </div>
 
-          <a class="cta cta-primary" href="${buildRegUrl(g)}" target="_blank" rel="noopener">${g.ctaReg}</a>
+          <a class="cta cta-primary" href="${buildRegUrl(g)}" target="_blank" rel="noopener">
+            <span>${g.ctaReg}</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
           <a class="cta cta-secondary" href="${g.botUrl}" target="_blank" rel="noopener">${g.ctaBot}</a>
-          <div class="pay-note">💳 <b>${g.payTitle}</b> ${g.payText}</div>
+
+          <div class="pay-line"><b>${g.payTitle}:</b> ${g.payText}</div>
         </div>
 
-        <!-- 4. Player ID Sync Checker -->
-        <div class="card">
-          <div class="section-label"><span>🆔 ${g.idTitle}</span></div>
-          <div class="id-row">
-            <input id="playerIdInput" class="input" type="text" inputmode="numeric" placeholder="${g.idPlaceholder}" />
-            <button class="btn-sm" onclick="checkPlayerId()">${g.idBtn}</button>
+        <div class="panel">
+          <div class="panel-head"><span>${g.idTitle}</span></div>
+          <div class="row">
+            <input id="playerIdInput" class="input mono" type="text" inputmode="numeric" placeholder="${g.idPlaceholder}" onkeydown="if(event.key==='Enter')checkPlayerId()" />
+            <button class="btn" onclick="checkPlayerId()">${g.idBtn}</button>
           </div>
-          <div id="idResult" class="id-result"></div>
+          <div id="idResult" class="status-msg"></div>
         </div>
 
-        <!-- 5. Localized Live Community Chat -->
-        <div class="card">
-          <div class="section-label">
-            <span>💬 ${g.chatTitle}</span>
-            <span style="color:var(--accent-2);">● <span id="chatOnlineCount">${Math.round(g.onlineBase / 14)}</span> ${g.chatOnlineText}</span>
+        <div class="panel">
+          <div class="panel-head">
+            <span>${g.chatTitle}</span>
+            <span class="mono"><span id="chatOnlineCount">${Math.round(g.onlineBase / 14)}</span> ${g.chatOnlineText}</span>
           </div>
-          <div id="chatBox" class="chat-box"></div>
-          <div id="chatTyping" class="chat-typing"></div>
-          <div class="id-row">
+          <div id="chatBox" class="chat-list"></div>
+          <div id="chatTyping" class="typing"></div>
+          <div class="quick-row">
+            ${(g.chatQuick || []).map((q) => `<button class="quick-chip" onclick="sendQuick('${q.replace(/'/g, "\\'")}')">${q}</button>`).join("")}
+          </div>
+          <div class="row">
             <input id="chatInput" class="input" type="text" placeholder="${g.chatPlaceholder}" onkeydown="if(event.key==='Enter')sendChatMsg()" />
-            <button class="btn-sm" onclick="sendChatMsg()">${g.chatSend}</button>
+            <button class="btn" onclick="sendChatMsg()">${g.chatSend}</button>
           </div>
         </div>
       `;
@@ -628,28 +600,27 @@
 
     function initLiveModules(g) {
       const tape = document.getElementById("aviatorTape");
-      const initialMults = Array.from({ length: 14 }, () => randomMult());
-      tape.innerHTML = initialMults.map((m) => `<span class="mult-pill ${multClass(m)}">${m}x</span>`).join("");
+      const initial = Array.from({ length: 14 }, () => randomMult());
+      tape.innerHTML = initial.map((m) => `<span class="m-chip ${multClass(m)}">${m}x</span>`).join("");
 
       activeTimers.push(setInterval(() => {
         const m = randomMult();
-        const pill = document.createElement("span");
-        pill.className = `mult-pill ${multClass(m)}`;
-        pill.textContent = `${m}x`;
-        tape.prepend(pill);
+        const el = document.createElement("span");
+        el.className = `m-chip ${multClass(m)}`;
+        el.textContent = `${m}x`;
+        tape.prepend(el);
         if (tape.children.length > 18) tape.lastElementChild.remove();
 
-        document.getElementById("confPct").textContent = (89 + Math.random() * 6.5).toFixed(1) + "%";
-        document.getElementById("nodePing").textContent = (24 + Math.floor(Math.random() * 20)) + "ms";
-        document.getElementById("nodeOnline").textContent = g.onlineBase + Math.floor(Math.random() * 45 - 20);
+        document.getElementById("nodePing").textContent = (22 + Math.floor(Math.random() * 19)) + "ms";
+        document.getElementById("nodeOnline").textContent = (g.onlineBase + Math.floor(Math.random() * 40 - 20)) + " online";
       }, 5500));
 
       let sec = 38;
       activeTimers.push(setInterval(() => {
         sec--;
         if (sec <= 0) {
-          sec = 35 + Math.floor(Math.random() * 20);
-          document.getElementById("blurMult").textContent = (2.1 + Math.random() * 4.5).toFixed(2) + "x";
+          sec = 34 + Math.floor(Math.random() * 20);
+          document.getElementById("blurMult").textContent = (2.05 + Math.random() * 4.2).toFixed(2) + "x";
         }
         const el = document.getElementById("windowTimer");
         if (el) el.textContent = `00:${String(sec).padStart(2, "0")}`;
@@ -658,36 +629,91 @@
       const chatBox = document.getElementById("chatBox");
       const typingEl = document.getElementById("chatTyping");
       const msgs = g.chatMessages || [];
-      let msgIdx = 0;
+      let idx = 0;
 
-      function appendChat(item) {
+      function addMsg(item, isMe = false) {
         const now = new Date();
         const ts = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
         const div = document.createElement("div");
-        div.className = "chat-msg" + (item.mod ? " mod" : "");
-        div.innerHTML = `
-          <div class="chat-meta">
-            <span class="chat-author ${item.mod ? "mod" : ""}">${item.user} ${item.city ? "· " + item.city : ""}</span>
-            <span>${ts}</span>
-          </div>
-          <div>${item.text}</div>
-        `;
+        div.className = "msg" + (item.mod ? " mod" : "") + (isMe ? " me" : "");
+        const head = document.createElement("div");
+        head.className = "msg-head";
+        head.innerHTML = `<span class="msg-name ${item.mod ? "mod" : ""}">${item.user}${item.city ? " · " + item.city : ""}</span><span class="mono">${ts}</span>`;
+        const body = document.createElement("div");
+        body.textContent = item.text;
+        div.appendChild(head);
+        div.appendChild(body);
         chatBox.appendChild(div);
         chatBox.scrollTop = chatBox.scrollHeight;
       }
 
-      for (let i = 0; i < Math.min(3, msgs.length); i++) appendChat(msgs[msgIdx++]);
+      for (let i = 0; i < Math.min(3, msgs.length); i++) addMsg(msgs[idx++]);
 
       activeTimers.push(setInterval(() => {
-        if (msgIdx >= msgs.length) return;
-        const next = msgs[msgIdx++];
+        if (idx >= msgs.length) return;
+        const next = msgs[idx++];
         typingEl.textContent = `${next.user} ${g.chatTyping}`;
         setTimeout(() => {
           if (currentGeo !== g) return;
           typingEl.textContent = "";
-          appendChat(next);
+          addMsg(next);
         }, 1800);
-      }, 6500));
+      }, 7000));
+
+      window.__appendChatMsg = addMsg;
+    }
+
+    function pickContextualReply(g, rawText) {
+      const t = rawText.toLowerCase();
+      const r = g.chatReplies || {};
+      if (/(scam|fake|legit|real|trust|обман|развод|скам|نصب|حقيقي|بجد|مضمون|سحب|withdraw|saque|golpe|furada|funciona|arnaque|fiable|sérieux|retrait|pix|gcash|sham|vodafone|mpesa|wave)/.test(t)) {
+        return { user: g.chatPeer || g.chatMod, city: "", mod: false, text: r.scam };
+      }
+      if (/(191|old|account|id|promo|code|قديم|حساب|كود|رقم|antig|conta|ancien|compte)/.test(t)) {
+        return { user: g.chatMod, city: "Admin", mod: true, text: r.account };
+      }
+      if (/(deposit|min|money|how much|pay|шх|شحن|إيداع|كم|بكام|depósito|valor|quanto|dépôt|combien)/.test(t)) {
+        return { user: g.chatMod, city: "Admin", mod: true, text: r.deposit };
+      }
+      if (/(hi|hello|hey|start|help|привет|سلام|مرحبا|اهلا|oi|olá|fala|bonjour|salut|bonsoir)/.test(t)) {
+        return { user: g.chatMod, city: "Admin", mod: true, text: r.hello };
+      }
+      const fb = Array.isArray(r.fallback) ? r.fallback : [r.fallback || ""];
+      const text = fb[fallbackIdx % fb.length];
+      fallbackIdx++;
+      return { user: g.chatMod, city: "Admin", mod: true, text };
+    }
+
+    function sendQuick(text) {
+      const input = document.getElementById("chatInput");
+      if (input) {
+        input.value = text;
+        sendChatMsg();
+      }
+    }
+
+    function sendChatMsg() {
+      if (!currentGeo || !window.__appendChatMsg) return;
+      const input = document.getElementById("chatInput");
+      const text = (input.value || "").trim();
+      if (!text) return;
+      input.value = "";
+
+      window.__appendChatMsg({ user: "You", city: "", mod: false, text }, true);
+
+      const g = currentGeo;
+      const reply = pickContextualReply(g, text);
+      const typingEl = document.getElementById("chatTyping");
+
+      setTimeout(() => {
+        if (currentGeo !== g) return;
+        typingEl.textContent = `${reply.user} ${g.chatTyping}`;
+        setTimeout(() => {
+          if (currentGeo !== g) return;
+          typingEl.textContent = "";
+          window.__appendChatMsg(reply, false);
+        }, 1600);
+      }, 700);
     }
 
     function verifyPromo() {
@@ -696,10 +722,10 @@
       const btn = document.getElementById("verifyPromoBtn");
       btn.textContent = "...";
       setTimeout(() => {
-        btn.textContent = "✓";
+        btn.textContent = "OK";
         box.textContent = currentGeo.promoStatusOk;
         box.classList.remove("hidden");
-      }, 400);
+      }, 350);
     }
 
     function checkPlayerId() {
@@ -709,49 +735,14 @@
       const valid = currentGeo.require191
         ? (raw.startsWith("191") && raw.length >= 8 && raw.length <= 12)
         : (raw.length >= 6 && raw.length <= 12);
-      res.className = "id-result " + (valid ? "ok" : "err");
+      res.className = "status-msg " + (valid ? "ok" : "err");
       res.textContent = valid ? currentGeo.idOk : currentGeo.idErr;
-    }
-
-    function sendChatMsg() {
-      if (!currentGeo) return;
-      const input = document.getElementById("chatInput");
-      const text = (input.value || "").trim();
-      if (!text) return;
-      input.value = "";
-
-      const chatBox = document.getElementById("chatBox");
-      const typingEl = document.getElementById("chatTyping");
-      const now = new Date();
-      const ts = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
-
-      const userDiv = document.createElement("div");
-      userDiv.className = "chat-msg me";
-      userDiv.innerHTML = `<div class="chat-meta"><span class="chat-author">You</span><span>${ts}</span></div><div></div>`;
-      userDiv.lastElementChild.textContent = text;
-      chatBox.appendChild(userDiv);
-      chatBox.scrollTop = chatBox.scrollHeight;
-
-      const g = currentGeo;
-      setTimeout(() => {
-        if (currentGeo !== g) return;
-        typingEl.textContent = `${g.chatAutoReplyAuthor} ${g.chatTyping}`;
-        setTimeout(() => {
-          if (currentGeo !== g) return;
-          typingEl.textContent = "";
-          const modDiv = document.createElement("div");
-          modDiv.className = "chat-msg mod";
-          modDiv.innerHTML = `<div class="chat-meta"><span class="chat-author mod">${g.chatAutoReplyAuthor} · MOD</span><span>${ts}</span></div><div>${g.chatAutoReply}</div>`;
-          chatBox.appendChild(modDiv);
-          chatBox.scrollTop = chatBox.scrollHeight;
-        }, 1600);
-      }, 800);
     }
 
     function copyPromo(btn, code, copiedText, defaultText) {
       const done = () => {
         btn.textContent = copiedText;
-        setTimeout(() => { btn.textContent = defaultText; }, 1800);
+        setTimeout(() => { btn.textContent = defaultText; }, 1600);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(code).then(done).catch(() => fallbackCopy(code, done));
@@ -774,27 +765,22 @@
 
     function showRestricted() {
       hideAll();
-      document.body.setAttribute("data-theme", "1win");
       document.getElementById("restrictedView").classList.remove("hidden");
     }
 
     function showPreviewHome() {
       hideAll();
-      document.body.setAttribute("data-theme", "1win");
       document.documentElement.lang = "en";
       const grid = document.getElementById("geoGrid");
       grid.innerHTML = window.GEO_ORDER.map((key) => {
         const g = window.GEOS[key];
         return `
-          <button class="geo-card" onclick="openLockedGeo('${g.code}', true)">
-            <div class="geo-left">
-              <span class="geo-flag">${g.flag}</span>
-              <div>
-                <div class="geo-name">${g.name}</div>
-                <div class="geo-meta">${g.subtitle} · <code>?geo=${g.code}</code></div>
-              </div>
+          <button class="geo-row" onclick="openLockedGeo('${g.code}', true)">
+            <div>
+              <div style="font-size:14px;font-weight:600;margin-bottom:2px;">${g.name}</div>
+              <div style="font-size:11.5px;color:var(--text-3);">${g.subtitle} · ${g.offer}</div>
             </div>
-            <span class="offer-pill ${g.pillClass}">${g.offer}</span>
+            <span class="geo-code mono">?geo=${g.code}</span>
           </button>
         `;
       }).join("");
