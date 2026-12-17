@@ -10,14 +10,12 @@
       --bg: #070b14;
       --bg-glow: #162344;
       --card: rgba(15, 22, 38, 0.94);
-      --card-2: rgba(10, 16, 29, 0.94);
       --border: rgba(148, 169, 214, 0.16);
       --accent: #7c5cff;
       --accent-2: #00d98b;
       --accent-soft: rgba(124, 92, 255, 0.16);
       --text: #f4f7ff;
       --muted: #93a4c7;
-      --danger: #ff5c7a;
       --radius: 16px;
     }
 
@@ -46,23 +44,22 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at 50% -10%, var(--bg-glow), var(--bg) 52%);
+      background: radial-gradient(circle at 50% -10%, var(--bg-glow), var(--bg) 50%);
       color: var(--text);
       min-height: 100vh;
-      padding: 16px 14px 48px;
+      padding: 14px 14px 40px;
     }
 
-    .wrap { max-width: 540px; margin: 0 auto; }
+    .wrap { max-width: 520px; margin: 0 auto; }
     .hidden { display: none !important; }
     .rtl { direction: rtl; text-align: right; }
 
-    /* Top bar */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .brand {
@@ -70,14 +67,14 @@
       align-items: center;
       gap: 8px;
       font-weight: 900;
-      font-size: 13.5px;
+      font-size: 13px;
       letter-spacing: 0.6px;
       color: #e4ecff;
     }
 
     .pulse-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--accent-2);
       box-shadow: 0 0 0 0 rgba(0, 217, 139, 0.7);
@@ -87,7 +84,7 @@
 
     @keyframes pulse {
       0% { box-shadow: 0 0 0 0 rgba(0, 217, 139, 0.7); }
-      70% { box-shadow: 0 0 0 9px rgba(0, 217, 139, 0); }
+      70% { box-shadow: 0 0 0 8px rgba(0, 217, 139, 0); }
       100% { box-shadow: 0 0 0 0 rgba(0, 217, 139, 0); }
     }
 
@@ -102,72 +99,53 @@
       cursor: pointer;
     }
 
-    /* #6 Node Status Bar */
+    /* Node Bar */
     .node-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       background: rgba(11, 18, 34, 0.9);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 12px;
+      border-radius: 11px;
+      padding: 8px 11px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11.5px;
+      font-size: 11px;
       color: #b7c8eb;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .node-item { display: inline-flex; align-items: center; gap: 5px; }
     .node-ok { color: var(--accent-2); font-weight: 700; }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent);
-      color: #eef3ff;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-      text-transform: uppercase;
-    }
-
-    h1 { font-size: 23px; line-height: 1.25; font-weight: 900; margin-bottom: 8px; }
-    .sub { color: var(--muted); font-size: 14px; line-height: 1.5; margin-bottom: 16px; }
-
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 15px;
-      margin-bottom: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
     }
 
     .section-label {
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.6px;
       color: var(--muted);
       text-transform: uppercase;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
 
-    /* #1 Live Aviator Tape */
+    /* Live Aviator Tape */
     .tape-wrap {
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      padding-bottom: 2px;
       scrollbar-width: none;
       direction: ltr;
     }
@@ -178,56 +156,71 @@
       font-family: ui-monospace, monospace;
       font-size: 12px;
       font-weight: 800;
-      padding: 5px 9px;
+      padding: 4px 9px;
       border-radius: 999px;
       white-space: nowrap;
       flex-shrink: 0;
-      animation: popIn 0.28s ease;
+      animation: popIn 0.25s ease;
     }
 
-    @keyframes popIn { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.86); } to { opacity: 1; transform: scale(1); } }
 
     .m-blue { background: rgba(52, 180, 255, 0.16); color: #67c8ff; border: 1px solid rgba(52, 180, 255, 0.4); }
     .m-purple { background: rgba(164, 92, 255, 0.2); color: #cfa2ff; border: 1px solid rgba(164, 92, 255, 0.48); }
     .m-pink { background: rgba(255, 66, 161, 0.22); color: #ff8bc8; border: 1px solid rgba(255, 66, 161, 0.55); }
 
-    /* #4 Countdown + #17 Blur Signal */
+    /* Hero Signal Box */
     .signal-box {
       background: linear-gradient(145deg, rgba(16, 26, 48, 0.96), rgba(9, 14, 27, 0.98));
       border: 1px solid var(--accent);
       border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
+      padding: 15px 14px;
+      margin-bottom: 12px;
       text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: #eef3ff;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 9px;
+      text-transform: uppercase;
     }
 
     .timer-row {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       background: rgba(0, 0, 0, 0.35);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 12px;
+      padding: 4px 11px;
+      font-size: 11.5px;
       color: #d6e3ff;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
 
-    .timer-val { font-family: ui-monospace, monospace; font-weight: 900; color: var(--accent-2); font-size: 13px; }
+    .timer-val { font-family: ui-monospace, monospace; font-weight: 900; color: var(--accent-2); font-size: 12.5px; }
 
     .blur-val-wrap {
       position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      margin: 6px 0 10px;
+      margin: 4px 0 6px;
     }
 
     .blur-mult {
       font-family: ui-monospace, monospace;
-      font-size: 40px;
+      font-size: 38px;
       font-weight: 900;
       letter-spacing: 2px;
       color: var(--accent-2);
@@ -237,82 +230,51 @@
 
     .lock-pill {
       position: absolute;
-      background: rgba(9, 14, 27, 0.9);
+      background: rgba(9, 14, 27, 0.92);
       border: 1px solid var(--accent);
       color: #fff;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       padding: 4px 10px;
       border-radius: 999px;
-      letter-spacing: 0.5px;
+      white-space: nowrap;
     }
 
-    .conf-line { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
+    .conf-line { font-size: 12px; color: var(--muted); }
     .conf-line b { color: var(--accent-2); }
 
-    /* #10 Probability Matrix */
-    .prob-row { margin-bottom: 9px; }
-    .prob-row:last-child { margin-bottom: 0; }
-    .prob-head { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; font-weight: 700; }
-    .prob-track { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
-    .prob-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.6s ease; }
-
-    /* #7 SHA-256 + #12 Console */
-    .mono-box {
-      background: #060a12;
-      border: 1px solid rgba(148, 169, 214, 0.14);
-      border-radius: 10px;
-      padding: 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px;
-      line-height: 1.65;
-      color: #8ea5d1;
-      direction: ltr;
-      text-align: left;
-      overflow: hidden;
-    }
-
-    .hash-line { display: flex; justify-content: space-between; gap: 8px; }
-    .hash-hex { color: #6c82ad; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .hash-x { color: var(--accent-2); font-weight: 800; flex-shrink: 0; }
-    .console-ok { color: #67f5b8; }
-
-    /* #18 Promo Box + #26 Slots */
-    .promo-box {
-      background: rgba(8, 14, 28, 0.92);
-      border: 1.5px dashed var(--accent);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .promo-top {
+    /* Promo + Steps + CTA Card */
+    .promo-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      background: rgba(8, 14, 28, 0.92);
+      border: 1.5px dashed var(--accent);
+      border-radius: 12px;
+      padding: 11px 13px;
       margin-bottom: 10px;
     }
 
-    .promo-label { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+    .promo-label { font-size: 11px; color: var(--muted); margin-bottom: 1px; }
     .promo-code {
       font-family: ui-monospace, monospace;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 900;
-      letter-spacing: 1.8px;
+      letter-spacing: 1.6px;
       color: var(--accent-2);
     }
 
-    .promo-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .promo-actions { display: flex; gap: 6px; }
 
     .btn-sm {
       background: var(--accent);
       color: #fff;
       border: 0;
       border-radius: 9px;
-      padding: 8px 13px;
+      padding: 8px 12px;
       font-weight: 800;
-      font-size: 12.5px;
+      font-size: 12px;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -324,108 +286,50 @@
       border: 1px solid var(--border);
       color: #dbe6ff;
       border-radius: 9px;
-      padding: 8px 12px;
+      padding: 8px 10px;
       font-weight: 700;
-      font-size: 12px;
+      font-size: 11.5px;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .promo-verified {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       color: var(--accent-2);
       background: rgba(0, 217, 139, 0.1);
       border: 1px solid rgba(0, 217, 139, 0.35);
       border-radius: 8px;
-      padding: 7px 10px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
     }
 
-    .slots-bar {
+    .steps-compact { margin-bottom: 12px; }
+    .step-line {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(255, 184, 0, 0.09);
-      border: 1px solid rgba(255, 184, 0, 0.32);
-      color: #ffe399;
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-bottom: 14px;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13px;
+      color: #c8d6f2;
+      line-height: 1.4;
+      margin-bottom: 7px;
     }
-
-    /* #11 ID Sync Checker */
-    .id-row { display: flex; gap: 8px; margin-bottom: 8px; }
-    .input {
-      flex: 1;
-      min-width: 0;
-      background: #080e1c;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      color: #fff;
-      font-size: 14px;
-      outline: none;
-    }
-
-    .input:focus { border-color: var(--accent); }
-
-    .id-result {
-      font-size: 12.8px;
-      line-height: 1.45;
-      padding: 9px 11px;
-      border-radius: 9px;
-      display: none;
-    }
-
-    .id-result.ok { display: block; background: rgba(0, 217, 139, 0.12); border: 1px solid rgba(0, 217, 139, 0.45); color: #8affcf; }
-    .id-result.err { display: block; background: rgba(255, 92, 122, 0.12); border: 1px solid rgba(255, 92, 122, 0.45); color: #ff9cb0; }
-
-    /* #22 Bonus Calculator */
-    .slider { width: 100%; accent-color: var(--accent-2); margin: 8px 0 12px; cursor: pointer; }
-    .calc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .calc-cell {
-      background: #080e1c;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 8px;
-      text-align: center;
-    }
-    .calc-k { font-size: 10.5px; color: var(--muted); margin-bottom: 4px; }
-    .calc-v { font-family: ui-monospace, monospace; font-size: 14px; font-weight: 900; color: #fff; }
-    .calc-v.green { color: var(--accent-2); }
-
-    /* Steps & CTAs */
-    .step { display: flex; gap: 11px; margin-bottom: 13px; align-items: flex-start; }
-    .step:last-child { margin-bottom: 0; }
-    .num {
-      min-width: 26px;
-      height: 26px;
-      border-radius: 8px;
+    .step-line:last-child { margin-bottom: 0; }
+    .step-num {
+      min-width: 21px;
+      height: 21px;
+      border-radius: 6px;
       background: var(--accent);
       color: #fff;
+      font-size: 11.5px;
+      font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 900;
-      font-size: 13px;
       flex-shrink: 0;
+      margin-top: 1px;
     }
-    body[data-theme="betandyou"] .num { color: #111622; }
-    .step b { display: block; margin-bottom: 3px; font-size: 14.5px; }
-    .step p { color: var(--muted); font-size: 13.3px; line-height: 1.45; }
-
-    .id-chip {
-      display: inline-block;
-      background: rgba(0, 217, 139, 0.14);
-      border: 1px solid rgba(0, 217, 139, 0.45);
-      color: #7effcb;
-      font-family: ui-monospace, monospace;
-      font-weight: 800;
-      padding: 1px 6px;
-      border-radius: 6px;
-      font-size: 12.5px;
-    }
+    body[data-theme="betandyou"] .step-num { color: #101521; }
 
     .cta {
       display: flex;
@@ -437,107 +341,109 @@
       text-decoration: none;
       font-weight: 800;
       font-size: 15px;
-      padding: 14px 16px;
-      border-radius: 13px;
-      margin-bottom: 10px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      margin-bottom: 8px;
       border: 0;
       cursor: pointer;
     }
-
-    .cta-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3); }
+    .cta:last-child { margin-bottom: 0; }
+    .cta-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28); }
     body[data-theme="betandyou"] .cta-primary { color: #0b101d; }
     .cta-secondary { background: rgba(25, 36, 61, 0.92); border: 1px solid var(--border); color: #e8f0ff; }
+
+    .pay-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 9px;
+    }
+
+    /* ID Checker */
+    .id-row { display: flex; gap: 8px; }
+    .input {
+      flex: 1;
+      min-width: 0;
+      background: #080e1c;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      color: #fff;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .input:focus { border-color: var(--accent); }
+
+    .id-result {
+      font-size: 12.5px;
+      line-height: 1.45;
+      padding: 8px 10px;
+      border-radius: 9px;
+      margin-top: 8px;
+      display: none;
+    }
+    .id-result.ok { display: block; background: rgba(0, 217, 139, 0.12); border: 1px solid rgba(0, 217, 139, 0.45); color: #8affcf; }
+    .id-result.err { display: block; background: rgba(255, 92, 122, 0.12); border: 1px solid rgba(255, 92, 122, 0.45); color: #ff9cb0; }
 
     /* Live Chat */
     .chat-box {
       background: #080d19;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      height: 250px;
+      border-radius: 11px;
+      padding: 9px;
+      height: 220px;
       overflow-y: auto;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
     .chat-msg {
       background: rgba(20, 30, 52, 0.85);
       border: 1px solid rgba(148, 169, 214, 0.12);
-      border-radius: 11px;
-      padding: 8px 10px;
-      font-size: 13px;
-      line-height: 1.42;
+      border-radius: 10px;
+      padding: 7px 9px;
+      font-size: 12.5px;
+      line-height: 1.4;
       animation: popIn 0.25s ease;
     }
-
-    .chat-msg.mod {
-      background: rgba(0, 217, 139, 0.1);
-      border-color: rgba(0, 217, 139, 0.35);
-    }
-
-    .chat-msg.me {
-      background: rgba(124, 92, 255, 0.16);
-      border-color: rgba(124, 92, 255, 0.45);
-    }
+    .chat-msg.mod { background: rgba(0, 217, 139, 0.1); border-color: rgba(0, 217, 139, 0.35); }
+    .chat-msg.me { background: rgba(124, 92, 255, 0.16); border-color: rgba(124, 92, 255, 0.45); }
 
     .chat-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 11px;
-      margin-bottom: 3px;
+      font-size: 10.5px;
+      margin-bottom: 2px;
       color: var(--muted);
     }
-
     .chat-author { font-weight: 800; color: #dbe7ff; }
     .chat-author.mod { color: var(--accent-2); }
-    .chat-typing { font-size: 11.5px; color: var(--accent-2); min-height: 18px; margin-bottom: 6px; font-style: italic; }
+    .chat-typing { font-size: 11px; color: var(--accent-2); min-height: 16px; margin-bottom: 5px; font-style: italic; }
 
-    /* #24 FAQ Accordion */
-    .faq-item { border-bottom: 1px solid var(--border); padding: 10px 0; }
-    .faq-item:last-child { border-bottom: 0; padding-bottom: 0; }
-    .faq-q {
-      width: 100%;
-      background: none;
-      border: 0;
-      color: var(--text);
-      font-size: 13.8px;
-      font-weight: 700;
-      text-align: inherit;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .faq-a { display: none; padding-top: 7px; font-size: 13px; color: var(--muted); line-height: 1.48; }
-    .faq-item.open .faq-a { display: block; }
-
-    /* Admin Preview Grid */
-    .geo-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    /* Preview & Restricted */
+    .geo-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
     .geo-card {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 13px 15px; cursor: pointer; text-align: left; width: 100%; color: var(--text);
+      background: var(--card); border: 1px solid var(--border); border-radius: 13px;
+      padding: 12px 14px; cursor: pointer; text-align: left; width: 100%; color: var(--text);
     }
-    .geo-left { display: flex; align-items: center; gap: 12px; }
-    .geo-flag { font-size: 24px; width: 32px; text-align: center; }
-    .geo-name { font-size: 15px; font-weight: 800; }
-    .geo-meta { font-size: 12px; color: var(--muted); }
-    .offer-pill { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+    .geo-left { display: flex; align-items: center; gap: 11px; }
+    .geo-flag { font-size: 24px; width: 30px; text-align: center; }
+    .geo-name { font-size: 14.5px; font-weight: 800; }
+    .geo-meta { font-size: 11.5px; color: var(--muted); }
+    .offer-pill { font-size: 10.5px; font-weight: 800; padding: 4px 9px; border-radius: 999px; }
     .pill-1win { background: rgba(124, 92, 255, 0.2); color: #cbbdff; border: 1px solid rgba(124, 92, 255, 0.45); }
     .pill-1xbet { background: rgba(26, 140, 255, 0.2); color: #9fd0ff; border: 1px solid rgba(26, 140, 255, 0.45); }
     .pill-betandyou { background: rgba(245, 179, 1, 0.18); color: #ffe08a; border: 1px solid rgba(245, 179, 1, 0.45); }
 
-    .center-box { text-align: center; padding: 36px 20px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); }
-    .spinner { width: 32px; height: 32px; border: 3px solid rgba(255, 255, 255, 0.14); border-top-color: var(--accent-2); border-radius: 50%; margin: 0 auto 12px; animation: spin 0.8s linear infinite; }
+    .center-box { text-align: center; padding: 34px 18px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); }
+    .spinner { width: 30px; height: 30px; border: 3px solid rgba(255, 255, 255, 0.14); border-top-color: var(--accent-2); border-radius: 50%; margin: 0 auto 12px; animation: spin 0.8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    .payments { background: rgba(14, 21, 38, 0.72); border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-bottom: 14px; }
-    .payments strong { color: #dce7ff; }
-    .footer { text-align: center; color: #67789c; font-size: 11.5px; margin-top: 20px; }
+    .footer { text-align: center; color: #67789c; font-size: 11px; margin-top: 16px; }
   </style>
 </head>
 <body data-theme="1win">
@@ -545,37 +451,36 @@
     <div class="topbar">
       <div class="brand">
         <span class="pulse-dot"></span>
-        <span>KRAKEN AI · TERMINAL v4.2</span>
+        <span>KRAKEN AI · OFFICIAL</span>
       </div>
       <button id="previewBackBtn" class="switch-btn hidden" onclick="showPreviewHome()">← All GEOs (Preview)</button>
     </div>
 
     <section id="loadingView" class="center-box hidden">
       <div class="spinner"></div>
-      <div style="font-weight:700;margin-bottom:6px;">Verifying your region...</div>
-      <div style="font-size:13px;color:var(--muted);">Connecting to local partner node</div>
+      <div style="font-weight:700;margin-bottom:5px;">Verifying your region...</div>
+      <div style="font-size:12.5px;color:var(--muted);">Connecting to local partner node</div>
     </section>
 
     <section id="restrictedView" class="center-box hidden">
-      <div style="font-size:38px;margin-bottom:10px;">🌍</div>
-      <h1 style="font-size:21px;margin-bottom:10px;">Region Not Supported</h1>
-      <p class="sub" style="margin-bottom:16px;">
-        Registration terminals are region-locked to prevent account mismatches.
-        Please disable VPN and refresh, or open the official link directly from your Telegram channel.
+      <div style="font-size:36px;margin-bottom:8px;">🌍</div>
+      <h1 style="font-size:20px;margin-bottom:8px;">Region Not Supported</h1>
+      <p style="font-size:13.5px;color:var(--muted);line-height:1.5;margin-bottom:15px;">
+        Registration links are region-locked. Disable VPN and refresh, or open the official link from your Telegram channel.
       </p>
       <button class="cta cta-secondary" onclick="window.location.reload()">🔄 Retry Verification</button>
     </section>
 
     <section id="previewView" class="hidden">
       <span class="badge">🔒 ADMIN PREVIEW MODE</span>
-      <h1>All 7 Locked GEO Terminals</h1>
-      <p class="sub">Hidden from regular leads. Use direct <code>?geo=...</code> links in each Telegram channel.</p>
+      <h1 style="font-size:21px;margin-bottom:6px;">All 7 Locked GEO Terminals</h1>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Hidden from regular leads. Use direct <code>?geo=...</code> links in each channel.</p>
       <div id="geoGrid" class="geo-grid"></div>
     </section>
 
     <section id="guideView" class="hidden"></section>
 
-    <div class="footer">Kraken AI Partner Terminal · Strict Region-Locked Access</div>
+    <div class="footer">Kraken AI Partner Terminal · Region-Locked Access</div>
   </div>
 
   <script src="./geos-data.js"></script>
@@ -607,11 +512,6 @@
       return url;
     }
 
-    function fmtMoney(g, val) {
-      const formatted = Math.round(val).toLocaleString("en-US");
-      return g.currencyPrefix ? `${g.currency}${formatted}` : `${formatted} ${g.currency}`;
-    }
-
     function randomMult() {
       const r = Math.random();
       if (r < 0.46) return (1.05 + Math.random() * 0.92).toFixed(2);
@@ -626,19 +526,6 @@
       return "m-blue";
     }
 
-    function randomHash() {
-      const chars = "0123456789abcdef";
-      let h = "";
-      for (let i = 0; i < 40; i++) h += chars[Math.floor(Math.random() * 16)];
-      return h;
-    }
-
-    function getSlotsLeft() {
-      const h = new Date().getHours();
-      const base = 19 - Math.floor((h / 24) * 14);
-      return Math.max(3, Math.min(18, base));
-    }
-
     function openLockedGeo(code, allowPreviewBack = false) {
       const g = window.GEOS[code];
       if (!g) return showRestricted();
@@ -649,33 +536,27 @@
       document.documentElement.lang = g.lang;
       if (allowPreviewBack) document.getElementById("previewBackBtn").classList.remove("hidden");
 
-      const slotsLeft = getSlotsLeft();
       const guide = document.getElementById("guideView");
       guide.className = g.rtl ? "rtl" : "";
       guide.innerHTML = `
-        <!-- #6 Node Status Bar -->
+        <!-- 1. Node Status + Live Aviator Tape -->
         <div class="node-bar">
           <span class="node-item"><span class="pulse-dot"></span> ${g.nodeName}</span>
-          <span class="node-item">Ping: <span class="node-ok" id="nodePing">32ms</span></span>
-          <span class="node-item">Sync: <span class="node-ok">99.4%</span></span>
+          <span class="node-item">Ping: <span class="node-ok" id="nodePing">31ms</span></span>
           <span class="node-item">Online: <span class="node-ok" id="nodeOnline">${g.onlineBase}</span></span>
         </div>
 
-        <span class="badge">${g.flag} ${g.badge}</span>
-        <h1>${g.title}</h1>
-        <p class="sub">${g.sub}</p>
-
-        <!-- #1 Live Aviator History Tape -->
-        <div class="card">
-          <div class="section-label">
+        <div class="card" style="padding:11px 13px;">
+          <div class="section-label" style="margin-bottom:7px;">
             <span>✈️ ${g.tapeTitle}</span>
             <span style="color:var(--accent-2);">● LIVE</span>
           </div>
           <div id="aviatorTape" class="tape-wrap"></div>
         </div>
 
-        <!-- #4 Next Window Timer + #17 Blur-to-Unlock Signal -->
+        <!-- 2. Hero Blurred Signal + Countdown -->
         <div class="signal-box">
+          <span class="badge">${g.flag} ${g.badge}</span><br/>
           <div class="timer-row">
             <span>⏱ ${g.nextWindowLabel}</span>
             <span id="windowTimer" class="timer-val">00:38</span>
@@ -684,44 +565,12 @@
             <span id="blurMult" class="blur-mult">3.84x</span>
             <span class="lock-pill">🔒 ${g.blurBadge}</span>
           </div>
-          <div class="conf-line">AI Confidence: <b id="confPct">92.4%</b> · Pattern #409</div>
-          <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">${g.blurSub}</p>
-          <button class="cta cta-primary" style="margin-bottom:0;" onclick="document.getElementById('registerAnchor').scrollIntoView({behavior:'smooth'})">${g.blurBtn}</button>
+          <div class="conf-line">AI Confidence: <b id="confPct">92.4%</b></div>
         </div>
 
-        <!-- #10 Probability Matrix -->
+        <!-- 3. Promo + 3 Compact Steps + 2 Main CTAs -->
         <div class="card">
-          <div class="section-label"><span>📊 ${g.probTitle}</span></div>
-          <div class="prob-row">
-            <div class="prob-head"><span>Safe Exit (1.50x+)</span><span id="p15Val" style="color:var(--accent-2);">86%</span></div>
-            <div class="prob-track"><div id="p15Bar" class="prob-fill" style="width:86%;"></div></div>
-          </div>
-          <div class="prob-row">
-            <div class="prob-head"><span>Target Exit (2.00x+)</span><span id="p20Val" style="color:#cfa2ff;">71%</span></div>
-            <div class="prob-track"><div id="p20Bar" class="prob-fill" style="width:71%;"></div></div>
-          </div>
-          <div class="prob-row">
-            <div class="prob-head"><span>High Spike (5.00x+)</span><span id="p50Val" style="color:#ff8bc8;">31%</span></div>
-            <div class="prob-track"><div id="p50Bar" class="prob-fill" style="width:31%;"></div></div>
-          </div>
-        </div>
-
-        <!-- #7 SHA-256 Hash Stream + #12 AI Console -->
-        <div class="card">
-          <div class="section-label"><span>🔐 ${g.hashTitle}</span></div>
-          <div id="hashStream" class="mono-box" style="margin-bottom:10px;"></div>
-          <div class="section-label" style="margin-bottom:6px;"><span>⚡ ${g.consoleTitle}</span></div>
-          <div id="aiConsole" class="mono-box"></div>
-        </div>
-
-        <!-- #26 VIP Slots + #18 Promo Code Checker + Registration CTAs -->
-        <div id="registerAnchor" class="slots-bar">
-          <span>🔥 ${g.slotsLabel}</span>
-          <span><b>${slotsLeft} / 20</b></span>
-        </div>
-
-        <div class="promo-box">
-          <div class="promo-top">
+          <div class="promo-row">
             <div>
               <div class="promo-label">${g.promoLabel}</div>
               <div class="promo-code">${g.promo}</div>
@@ -732,24 +581,22 @@
             </div>
           </div>
           <div id="promoStatusBox" class="promo-verified hidden"></div>
+
+          <div class="steps-compact">
+            ${g.steps.map((s, idx) => `
+              <div class="step-line">
+                <span class="step-num">${idx + 1}</span>
+                <span><b>${s.title}</b> — ${s.text}</span>
+              </div>
+            `).join("")}
+          </div>
+
+          <a class="cta cta-primary" href="${buildRegUrl(g)}" target="_blank" rel="noopener">${g.ctaReg}</a>
+          <a class="cta cta-secondary" href="${g.botUrl}" target="_blank" rel="noopener">${g.ctaBot}</a>
+          <div class="pay-note">💳 <b>${g.payTitle}</b> ${g.payText}</div>
         </div>
 
-        <div class="card">
-          <div class="section-label"><span>✅ ${g.stepsTitle}</span></div>
-          ${g.steps.map((s, idx) => `
-            <div class="step">
-              <div class="num">${idx + 1}</div>
-              <div><b>${s.title}</b><p>${s.text}</p></div>
-            </div>
-          `).join("")}
-        </div>
-
-        <a class="cta cta-primary" href="${buildRegUrl(g)}" target="_blank" rel="noopener">${g.ctaReg}</a>
-        <a class="cta cta-secondary" href="${g.botUrl}" target="_blank" rel="noopener">${g.ctaBot}</a>
-
-        <div class="payments"><strong>${g.payTitle}</strong> ${g.payText}</div>
-
-        <!-- #11 ID Sync Checker -->
+        <!-- 4. Player ID Sync Checker -->
         <div class="card">
           <div class="section-label"><span>🆔 ${g.idTitle}</span></div>
           <div class="id-row">
@@ -759,22 +606,7 @@
           <div id="idResult" class="id-result"></div>
         </div>
 
-        <!-- #22 Welcome Bonus Calculator -->
-        <div class="card">
-          <div class="section-label"><span>💰 ${g.calcTitle}</span></div>
-          <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
-            <span>${g.calcDepositLabel}</span>
-            <span id="calcDepDisplay" style="color:var(--accent-2);">${fmtMoney(g, g.calcDefault)}</span>
-          </div>
-          <input id="calcSlider" class="slider" type="range" min="${g.calcMin}" max="${g.calcMax}" step="${g.calcStep}" value="${g.calcDefault}" oninput="updateBonusCalc(this.value)" />
-          <div class="calc-grid">
-            <div class="calc-cell"><div class="calc-k">${g.calcDepositLabel}</div><div id="cDep" class="calc-v">${fmtMoney(g, g.calcDefault)}</div></div>
-            <div class="calc-cell"><div class="calc-k">${g.calcBonusLabel}</div><div id="cBon" class="calc-v green">+${fmtMoney(g, g.calcDefault * g.bonusMultiplier)}</div></div>
-            <div class="calc-cell"><div class="calc-k">${g.calcTotalLabel}</div><div id="cTot" class="calc-v green">${fmtMoney(g, g.calcDefault * (1 + g.bonusMultiplier))}</div></div>
-          </div>
-        </div>
-
-        <!-- Localized Live Community Chat -->
+        <!-- 5. Localized Live Community Chat -->
         <div class="card">
           <div class="section-label">
             <span>💬 ${g.chatTitle}</span>
@@ -782,24 +614,10 @@
           </div>
           <div id="chatBox" class="chat-box"></div>
           <div id="chatTyping" class="chat-typing"></div>
-          <div class="id-row" style="margin-bottom:0;">
+          <div class="id-row">
             <input id="chatInput" class="input" type="text" placeholder="${g.chatPlaceholder}" onkeydown="if(event.key==='Enter')sendChatMsg()" />
             <button class="btn-sm" onclick="sendChatMsg()">${g.chatSend}</button>
           </div>
-        </div>
-
-        <!-- #24 Localized FAQ Accordion -->
-        <div class="card">
-          <div class="section-label"><span>❓ ${g.faqTitle}</span></div>
-          ${g.faqs.map((f, i) => `
-            <div class="faq-item ${i === 0 ? "open" : ""}">
-              <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">
-                <span>${f.q}</span>
-                <span>▾</span>
-              </button>
-              <div class="faq-a">${f.a}</div>
-            </div>
-          `).join("")}
         </div>
       `;
 
@@ -809,32 +627,10 @@
     }
 
     function initLiveModules(g) {
-      // Seed #1 Aviator Tape
       const tape = document.getElementById("aviatorTape");
       const initialMults = Array.from({ length: 14 }, () => randomMult());
       tape.innerHTML = initialMults.map((m) => `<span class="mult-pill ${multClass(m)}">${m}x</span>`).join("");
 
-      // Seed #7 SHA-256 + #12 Console
-      const hashEl = document.getElementById("hashStream");
-      const consoleEl = document.getElementById("aiConsole");
-      const hashes = initialMults.slice(0, 4).map((m) => ({ h: randomHash(), m }));
-      const renderHashes = () => {
-        hashEl.innerHTML = hashes.map((x) => `<div class="hash-line"><span class="hash-hex">sha256:${x.h}</span><span class="hash-x">${x.m}x</span></div>`).join("");
-      };
-      renderHashes();
-
-      const consoleLogs = [
-        `[OK] Connected to ${g.nodeName} (TLS 1.3)`,
-        `[AI] Provably Fair entropy synced · promo ${g.promo} verified`,
-        `[AI] Monitoring live Aviator round stream...`
-      ];
-      const renderConsole = () => {
-        consoleEl.innerHTML = consoleLogs.slice(-3).map((l) => `<div class="${l.startsWith("[OK]") ? "console-ok" : ""}">${l}</div>`).join("");
-      };
-      renderConsole();
-
-      // Update tape, hashes, probability matrix & ping every 5.5s
-      let roundNum = 410;
       activeTimers.push(setInterval(() => {
         const m = randomMult();
         const pill = document.createElement("span");
@@ -843,29 +639,11 @@
         tape.prepend(pill);
         if (tape.children.length > 18) tape.lastElementChild.remove();
 
-        hashes.unshift({ h: randomHash(), m });
-        if (hashes.length > 4) hashes.pop();
-        renderHashes();
-
-        roundNum++;
-        const p15 = 80 + Math.floor(Math.random() * 12);
-        const p20 = 62 + Math.floor(Math.random() * 15);
-        const p50 = 22 + Math.floor(Math.random() * 16);
-        document.getElementById("p15Val").textContent = p15 + "%";
-        document.getElementById("p15Bar").style.width = p15 + "%";
-        document.getElementById("p20Val").textContent = p20 + "%";
-        document.getElementById("p20Bar").style.width = p20 + "%";
-        document.getElementById("p50Val").textContent = p50 + "%";
-        document.getElementById("p50Bar").style.width = p50 + "%";
         document.getElementById("confPct").textContent = (89 + Math.random() * 6.5).toFixed(1) + "%";
-        document.getElementById("nodePing").textContent = (24 + Math.floor(Math.random() * 22)) + "ms";
+        document.getElementById("nodePing").textContent = (24 + Math.floor(Math.random() * 20)) + "ms";
         document.getElementById("nodeOnline").textContent = g.onlineBase + Math.floor(Math.random() * 45 - 20);
-
-        consoleLogs.push(`[AI] Round #${roundNum} hashed (${m}x) · Next window recalibrated`);
-        renderConsole();
       }, 5500));
 
-      // #4 Countdown Timer
       let sec = 38;
       activeTimers.push(setInterval(() => {
         sec--;
@@ -877,17 +655,16 @@
         if (el) el.textContent = `00:${String(sec).padStart(2, "0")}`;
       }, 1000));
 
-      // Localized Live Chat Engine
       const chatBox = document.getElementById("chatBox");
       const typingEl = document.getElementById("chatTyping");
       const msgs = g.chatMessages || [];
       let msgIdx = 0;
 
-      function appendChat(item, isMe = false) {
+      function appendChat(item) {
         const now = new Date();
         const ts = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
         const div = document.createElement("div");
-        div.className = "chat-msg" + (item.mod ? " mod" : "") + (isMe ? " me" : "");
+        div.className = "chat-msg" + (item.mod ? " mod" : "");
         div.innerHTML = `
           <div class="chat-meta">
             <span class="chat-author ${item.mod ? "mod" : ""}">${item.user} ${item.city ? "· " + item.city : ""}</span>
@@ -899,12 +676,8 @@
         chatBox.scrollTop = chatBox.scrollHeight;
       }
 
-      // Show first 3 messages immediately
-      for (let i = 0; i < Math.min(3, msgs.length); i++) {
-        appendChat(msgs[msgIdx++]);
-      }
+      for (let i = 0; i < Math.min(3, msgs.length); i++) appendChat(msgs[msgIdx++]);
 
-      // Stream remaining messages naturally with typing indicator
       activeTimers.push(setInterval(() => {
         if (msgIdx >= msgs.length) return;
         const next = msgs[msgIdx++];
@@ -913,7 +686,7 @@
           if (currentGeo !== g) return;
           typingEl.textContent = "";
           appendChat(next);
-        }, 2000);
+        }, 1800);
       }, 6500));
     }
 
@@ -926,7 +699,7 @@
         btn.textContent = "✓";
         box.textContent = currentGeo.promoStatusOk;
         box.classList.remove("hidden");
-      }, 450);
+      }, 400);
     }
 
     function checkPlayerId() {
@@ -936,19 +709,8 @@
       const valid = currentGeo.require191
         ? (raw.startsWith("191") && raw.length >= 8 && raw.length <= 12)
         : (raw.length >= 6 && raw.length <= 12);
-
       res.className = "id-result " + (valid ? "ok" : "err");
       res.textContent = valid ? currentGeo.idOk : currentGeo.idErr;
-    }
-
-    function updateBonusCalc(val) {
-      if (!currentGeo) return;
-      const dep = Number(val);
-      const bon = dep * currentGeo.bonusMultiplier;
-      document.getElementById("calcDepDisplay").textContent = fmtMoney(currentGeo, dep);
-      document.getElementById("cDep").textContent = fmtMoney(currentGeo, dep);
-      document.getElementById("cBon").textContent = "+" + fmtMoney(currentGeo, bon);
-      document.getElementById("cTot").textContent = fmtMoney(currentGeo, dep + bon);
     }
 
     function sendChatMsg() {
@@ -982,8 +744,8 @@
           modDiv.innerHTML = `<div class="chat-meta"><span class="chat-author mod">${g.chatAutoReplyAuthor} · MOD</span><span>${ts}</span></div><div>${g.chatAutoReply}</div>`;
           chatBox.appendChild(modDiv);
           chatBox.scrollTop = chatBox.scrollHeight;
-        }, 1800);
-      }, 900);
+        }, 1600);
+      }, 800);
     }
 
     function copyPromo(btn, code, copiedText, defaultText) {
